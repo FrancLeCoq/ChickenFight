@@ -1047,7 +1047,7 @@
         it.taken = true;
         const w = S.WEAPONS[it.w];
         p.weapon = { ...w, ammo:w.ammo };
-        banner(`${w.icon} ${w.name} !`, 'move');
+        banner(`${w.icon} ${T(w.name)} !`, 'move');
         playBeep('special');
       }
     }
@@ -1064,7 +1064,7 @@
     w.ammo--;
     if(w.power){
       // Les fléaux du ciel, mais déclenchés par le joueur et à son avantage.
-      banner(`${w.icon} ${w.name} !`, 'ko');
+      banner(`${w.icon} ${T(w.name)} !`, 'ko');
       if(w.id === 'bolt'){
         fx.push({ kind:'bolt', t:0, life:26, x:VW*0.3 + Math.random()*VW*0.4 });
         shake(20); playBeep('boom');
@@ -1269,7 +1269,7 @@
         return;
       }
       p.hp = p.maxHp; p.x = VW * 0.25; setState(p, 'idle');
-      banner(`${street.lives} VIE${street.lives>1?'S':''} RESTANTE${street.lives>1?'S':''}`, 'ko');
+      banner(L(`${street.lives} VIE${street.lives>1?'S':''} RESTANTE${street.lives>1?'S':''}`, `${street.lives} ${street.lives>1?'LIVES':'LIFE'} LEFT`), 'ko');
     }
   }
 
@@ -1308,11 +1308,13 @@
   function endMatch(){
     running=false; if(raf) cancelAnimationFrame(raf); raf=null;
     const playerWon = round.wins[0] > round.wins[1];
-    if(opts && opts.onEnd) opts.onEnd({ win: playerWon, wins: round.wins.slice() });
+    if(opts && opts.onEnd) opts.onEnd({ win: playerWon, wins: round.wins.slice(), flawless: playerWon && fighters[0].hp >= fighters[0].maxHp });
   }
 
   // ══════════════ FX ══════════════
-  function banner(text,tone){ fx.push({kind:'banner',text,tone,t:0,life:tone==='move'?40:70}); }
+  const T = s => window.CFText ? window.CFText(s) : s;          // langue affichée (js/lang.js)
+  const L = (fr, en) => window.CFPick ? window.CFPick(fr, en) : fr;
+  function banner(text,tone){ fx.push({kind:'banner',text:T(text),tone,t:0,life:tone==='move'?40:70}); }
   /** Gerbe de gouttes de sang à l'impact — plus lisible qu'un flash plein. */
   function blood(x, y, power=1){
     const n = Math.min(8, 3 + Math.round(power*3));
@@ -2177,16 +2179,16 @@
     // progression : distance parcourue et éliminations
     ctx.textAlign='center'; ctx.fillStyle='#ffd54a';
     ctx.font='bold 17px Bangers,Fredoka,sans-serif';
-    ctx.fillText(`${street.killed} ÉLIMINÉS`, VW/2, 24);
+    ctx.fillText(`${street.killed} ${T('ÉLIMINÉS')}`, VW/2, 24);
     ctx.font='bold 11px Fredoka,sans-serif'; ctx.fillStyle='rgba(255,255,255,.8)';
-    ctx.fillText(`${Math.round(street.scroll/10)} m · ${street.mood.desc}`, VW/2, 44);
+    ctx.fillText(`${Math.round(street.scroll/10)} m · ${T(street.mood.desc)}`, VW/2, 44);
     // arme en main
     ctx.textAlign='right';
     if(p.weapon){
       ctx.font='bold 15px Fredoka,sans-serif'; ctx.fillStyle='#ffd54a';
-      ctx.fillText(`${p.weapon.icon} ${p.weapon.name}  ×${p.weapon.ammo}`, VW-16, 30);
+      ctx.fillText(`${p.weapon.icon} ${T(p.weapon.name)}  ×${p.weapon.ammo}`, VW-16, 30);
       ctx.font='9px Fredoka,sans-serif'; ctx.fillStyle='rgba(255,255,255,.7)';
-      ctx.fillText(p.weapon.power ? 'MAINTENIR ŒUF' : 'touche ŒUF', VW-16, 48);
+      ctx.fillText(T(p.weapon.power ? 'MAINTENIR ŒUF' : 'touche ŒUF'), VW-16, 48);
       // jauge d'appui : on voit le pouvoir se charger sous le doigt
       if(p.superHold > 0){
         const k = Math.min(1, p.superHold / POWER_HOLD);
@@ -2195,15 +2197,15 @@
       }
     } else {
       ctx.font='10px Fredoka,sans-serif'; ctx.fillStyle='rgba(255,255,255,.5)';
-      ctx.fillText('aucune arme — ramasse ce qui tombe', VW-16, 34);
+      ctx.fillText(T('aucune arme — ramasse ce qui tombe'), VW-16, 34);
     }
     if(street.banner > 0){
       const k = street.banner/90;
       ctx.save(); ctx.globalAlpha = Math.min(1, k*2);
       ctx.font='bold 34px Bangers,Fredoka,sans-serif'; ctx.textAlign='center';
       ctx.fillStyle='#ffd54a'; ctx.strokeStyle='rgba(0,0,0,.65)'; ctx.lineWidth=5;
-      ctx.strokeText('LA STREET', VW/2, VH*0.4);
-      ctx.fillText('LA STREET', VW/2, VH*0.4);
+      ctx.strokeText(T('LA STREET'), VW/2, VH*0.4);
+      ctx.fillText(T('LA STREET'), VW/2, VH*0.4);
       ctx.restore();
     }
   }
@@ -2246,7 +2248,7 @@
     ctx.textAlign = right ? 'right' : 'left';
     const lx = right ? x+w-3 : x+3;
     if(ready && Math.floor(gameFrame/8) % 2 === 0){
-      ctx.fillStyle='#0d0520'; ctx.fillText('⚡ SUPER PRÊT !', lx, y+4.5);
+      ctx.fillStyle='#0d0520'; ctx.fillText(T('⚡ SUPER PRÊT !'), lx, y+4.5);
     } else {
       ctx.fillStyle='rgba(255,255,255,.75)';
       ctx.fillText(`SUPER ${Math.round(f.meter)}%`, lx, y+4.5);

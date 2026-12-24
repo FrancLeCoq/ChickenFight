@@ -41,31 +41,31 @@
       <div class="card menu-card">
         <button class="menu-btn free" type="button" id="freeTrainingBtn">
           <span class="menu-ico">🥊</span>
-          <span class="menu-text"><b>ENTRAÎNEMENT LIBRE</b><small>Affronte Kung Fu Man — choisis ton intensité</small></span>
+          <span class="menu-text"><b data-l>ENTRAÎNEMENT LIBRE</b><small data-l>Affronte Kung Fu Man — choisis ton intensité</small></span>
           <span class="access-lock open-lock"></span>
         </button>
 
         <button class="menu-btn free" type="button" id="realtimeBtn">
           <span class="menu-ico">🏆</span>
-          <span class="menu-text"><b>COMBAT</b><small>Campagne — 11 combattants, décors variés</small></span>
+          <span class="menu-text"><b data-l>COMBAT</b><small data-l>Campagne — 11 combattants, décors variés</small></span>
           <span class="access-lock open-lock"></span>
         </button>
 
         <button class="menu-btn free" type="button" id="roosterFightBtn">
           <span class="menu-ico">🐓</span>
-          <span class="menu-text"><b>COMBAT DE COQ</b><small>Les vrais coqs s'affrontent — débloque-les</small></span>
+          <span class="menu-text"><b data-l>COMBAT DE COQ</b><small data-l>Les vrais coqs s'affrontent — débloque-les</small></span>
           <span class="access-lock open-lock"></span>
         </button>
 
         <button class="menu-btn street-mode" type="button" id="streetBtn">
           <span class="menu-ico">🌃</span>
-          <span class="menu-text"><b>LA STREET</b><small id="streetSub">Ville sombre — avance, ramasse, survis</small></span>
+          <span class="menu-text"><b data-l>LA STREET</b><small id="streetSub">Ville sombre — avance, ramasse, survis</small></span>
           <span class="access-lock open-lock"></span>
         </button>
 
         <button class="menu-btn soon" type="button" id="duelOnlineBtn">
           <span class="menu-ico">⚔️</span>
-          <span class="menu-text"><b>DUEL ONLINE</b><small>Affronte d'autres joueurs en ligne</small></span>
+          <span class="menu-text"><b>DUEL ONLINE</b><small data-l>Affronte d'autres joueurs en ligne</small></span>
           <span class="access-pill soon-pill">SOON</span>
         </button>
 
@@ -166,9 +166,9 @@
         <p id="selectIntro">Choisis l'intensité, puis ton adversaire.</p>
       </div>
       <div class="diff-row" id="diffRow">
-        <button class="diff-btn" type="button" data-diff="easy"><b>FACILE</b><small>Adversaire prudent</small></button>
-        <button class="diff-btn active" type="button" data-diff="medium"><b>MOYEN</b><small>Combat équilibré</small></button>
-        <button class="diff-btn" type="button" data-diff="hard"><b>DUR</b><small>Aucun répit</small></button>
+        <button class="diff-btn" type="button" data-diff="easy"><b data-l>FACILE</b><small data-l>Adversaire prudent</small></button>
+        <button class="diff-btn active" type="button" data-diff="medium"><b data-l>MOYEN</b><small data-l>Combat équilibré</small></button>
+        <button class="diff-btn" type="button" data-diff="hard"><b data-l>DUR</b><small data-l>Aucun répit</small></button>
       </div>
       <div class="xp-banner card" id="xpBanner"></div>
       <div class="roster-grid" id="fightRoster"></div>
@@ -192,12 +192,12 @@
              de super n'est pas pleine. -->
         <div class="rt-buttons" id="rtButtons">
           <button class="rt-atk rt-peck" data-btn="light">🥊<b id="btnLightLabel">BEC</b></button>
-          <button class="rt-atk rt-wing" data-btn="heavy">🪽<b>AILE</b></button>
-          <button class="rt-atk rt-kick" data-btn="kick">🦵<b>PATTE</b></button>
+          <button class="rt-atk rt-wing" data-btn="heavy">🪽<b data-l>AILE</b></button>
+          <button class="rt-atk rt-kick" data-btn="kick">🦵<b data-l>PATTE</b></button>
           <button class="rt-atk rt-egg" id="eggBtn" data-btn="super" disabled>🥚<b>ŒUF</b></button>
         </div>
       </div>
-      <p class="rt-hint">Clavier : ◀▶ déplacer · ▲ saut · ▼ garde/bas · J bec · L patte · K aile · Espace œuf (jauge pleine, ou →↓ + œuf)</p>
+      <p class="rt-hint" data-l>Clavier : ◀▶ déplacer · ▲ saut · ▼ garde/bas · J bec · L patte · K aile · Espace œuf (jauge pleine, ou →↓ + œuf)</p>
     </section>
 
     <section class="screen battle-screen" id="screen-battle" data-screen="battle">
@@ -272,11 +272,11 @@
   <div class="overlay rotate-overlay" id="rotateOverlay" aria-hidden="true">
     <div class="modal rotate-card">
       <div class="rotate-icon">📱</div>
-      <h2>TOURNE TON ÉCRAN</h2>
-      <p>Le combat est bien plus lisible en <b>mode paysage</b> : décor plus large et commandes sur les côtés.</p>
+      <h2 data-l>TOURNE TON ÉCRAN</h2>
+      <p data-l>Le combat est bien plus lisible en <b>mode paysage</b> : décor plus large et commandes sur les côtés.</p>
       <div class="modal-actions">
-        <button class="modal-btn green" id="rotateOkBtn" type="button">C'EST FAIT, JE COMBATS</button>
-        <button class="modal-btn purple" id="rotateSkipBtn" type="button">CONTINUER EN PORTRAIT</button>
+        <button class="modal-btn green" id="rotateOkBtn" type="button" data-l>C'EST FAIT, JE COMBATS</button>
+        <button class="modal-btn purple" id="rotateSkipBtn" type="button" data-l>CONTINUER EN PORTRAIT</button>
       </div>
     </div>
   </div>
@@ -284,6 +284,7 @@
   <div class="toast" id="toast" aria-live="polite"></div>
   <div class="confetti" id="confetti"></div>
 
+  <script src="js/lang.js" defer></script>
   <script src="js/command-system.js" defer></script>
   <script src="js/mugen-loader.js" defer></script>
   <script src="js/cns-interpreter.js" defer></script>
