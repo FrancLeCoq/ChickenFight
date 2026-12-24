@@ -34,8 +34,8 @@
       padDefense: 'Défense · Déplacement', padAttack: 'Attaque',
       chooseAction: 'CHOISIS TON ACTION', quitFight: 'Abandonner le combat',
       walletConnected: '✅ Connecté', walletNoFranc: '⚠️ Connecté — aucun $FRANC', walletNotConnected: 'Non connecté',
-      holderStatus: '<b>Entraînement</b> : gratuit pour tous<br><b>Campagne, Arène, Duel et techniques avancées</b> : réservés aux détenteurs de <b>$FRANC</b>',
-      nonHolderStatus: '<b>Entraînement</b> : gratuit pour tous<br><b>Campagne, Arène, Duel et techniques avancées</b> : réservés aux détenteurs de <b>$FRANC</b>',
+      holderStatus: '<b>Entraînement</b> et <b>1er combattant de chaque mode</b> : gratuits pour tous<br><b>Holders $FRANC</b> : tous les combattants à débloquer + 4 vies dans La Street',
+      nonHolderStatus: '<b>Entraînement</b> et <b>1er combattant de chaque mode</b> : gratuits pour tous<br><b>Holders $FRANC</b> : tous les combattants à débloquer + 4 vies dans La Street',
       holderOnlyTitle: 'RÉSERVÉ AUX HOLDERS',
       holderOnlyText: 'Cette fonctionnalité est réservée aux détenteurs de <b>$FRANC</b>.<br>Connecte ton wallet pour la débloquer.',
       connectWallet: '👛 CONNECTER LE WALLET', close: 'FERMER',
@@ -51,7 +51,7 @@
       xp: 'XP', replay: 'REJOUER', menu: 'MENU', continue: 'CONTINUER', share: 'PARTAGER',
       newFighter: 'NOUVEAU COMBATTANT DÉBLOQUÉ',
       newAchievement: 'Nouveau trophée',
-      actionLocked: 'Technique avancée réservée aux holders de $FRANC.',
+      actionLocked: 'Combattant réservé aux holders de $FRANC.',
       notEnoughEnergy: 'Pas assez d’énergie.', specialNotReady: 'La jauge spéciale doit être pleine.',
       abandonConfirm: 'Abandonner le combat ?', yesAbandon: 'OUI, ABANDONNER', cancel: 'ANNULER',
       modeTraining: 'ENTRAÎNEMENT', modeCampaign: 'CAMPAGNE', modeArena: 'ARÈNE', modeDuel: 'DUEL LOCAL',
@@ -75,11 +75,11 @@
         special: ['ŒUF EXPLOSIF','Ponte un œuf-bombe sur l’ennemi, jauge à 100%']
       },
       rules: [
-        ['🥊','Attaque','Le coup de bec est sûr. Le coup d’aile frappe plus fort mais peut rater.'],
-        ['🛡️','Défense','La garde réduit les dégâts. Le coup de patte brise une garde.'],
-        ['🤸','Retourné','Le salto acrobatique peut éviter un coup, mais consomme de l’énergie.'],
-        ['📣','Cocorico','Recharge les jauges et renforce la prochaine attaque, mais te rend vulnérable.'],
-        ['🥚','Spécial','Remplis la jauge violette pour pondre l’Œuf Explosif sur l’ennemi.']
+        ['🕹️','Se déplacer','◀ ▶ pour avancer ou reculer, ▲ pour sauter, ▼ pour s’accroupir. Reculer = se mettre en garde.'],
+        ['🥊','Bec ou poing','Coup rapide et sûr, idéal pour commencer un enchaînement.'],
+        ['🦵','Patte','Touche plus loin. Bonne arme contre un adversaire qui avance.'],
+        ['🪽','Aile','Le coup le plus fort, mais plus lent : à placer au bon moment.'],
+        ['🥚','Œuf','Quand la jauge SUPER est pleine, le bouton clignote : c’est le coup fatal. Dans La Street, il sert aussi à utiliser l’arme ramassée.']
       ]
     },
     en: {
@@ -101,8 +101,8 @@
       padDefense: 'Defence · Movement', padAttack: 'Attack',
       chooseAction: 'CHOOSE YOUR ACTION', quitFight: 'Forfeit the fight',
       walletConnected: '✅ Connected', walletNoFranc: '⚠️ Connected — no $FRANC', walletNotConnected: 'Not connected',
-      holderStatus: '<b>Training</b>: free for everyone<br><b>Campaign, Arena, Duel and advanced moves</b>: reserved for <b>$FRANC</b> holders',
-      nonHolderStatus: '<b>Training</b>: free for everyone<br><b>Campaign, Arena, Duel and advanced moves</b>: reserved for <b>$FRANC</b> holders',
+      holderStatus: '<b>Training</b> and the <b>first fighter of each mode</b>: free for everyone<br><b>$FRANC holders</b>: every fighter to unlock + 4 lives in The Street',
+      nonHolderStatus: '<b>Training</b> and the <b>first fighter of each mode</b>: free for everyone<br><b>$FRANC holders</b>: every fighter to unlock + 4 lives in The Street',
       holderOnlyTitle: 'HOLDERS ONLY',
       holderOnlyText: 'This feature is reserved for <b>$FRANC</b> holders.<br>Connect your wallet to unlock it.',
       connectWallet: '👛 CONNECT WALLET', close: 'CLOSE',
@@ -118,7 +118,7 @@
       xp: 'XP', replay: 'REPLAY', menu: 'MENU', continue: 'CONTINUE', share: 'SHARE',
       newFighter: 'NEW FIGHTER UNLOCKED',
       newAchievement: 'New trophy',
-      actionLocked: 'Advanced move reserved for $FRANC holders.',
+      actionLocked: 'Fighter reserved for $FRANC holders.',
       notEnoughEnergy: 'Not enough energy.', specialNotReady: 'The special meter must be full.',
       abandonConfirm: 'Forfeit the fight?', yesAbandon: 'YES, FORFEIT', cancel: 'CANCEL',
       modeTraining: 'TRAINING', modeCampaign: 'CAMPAIGN', modeArena: 'ARENA', modeDuel: 'LOCAL DUEL',
@@ -142,11 +142,11 @@
         special: ['EGG BOMB','Lays an explosive egg on the enemy, meter 100%']
       },
       rules: [
-        ['🥊','Attack','Peck is reliable. Wing Strike hits harder but can miss.'],
-        ['🛡️','Defence','Guard reduces damage. Talon Kick breaks a guard.'],
-        ['🤸','Backflip','The acrobatic flip may avoid a hit, but costs energy.'],
-        ['📣','Cocorico','Recharges meters and boosts your next attack, but leaves you vulnerable.'],
-        ['🥚','Special','Fill the purple meter to lay the Egg Bomb on the enemy.']
+        ['🕹️','Move','◀ ▶ to step forward or back, ▲ to jump, ▼ to crouch. Moving back = guarding.'],
+        ['🥊','Peck or punch','Fast and safe, perfect to start a combo.'],
+        ['🦵','Kick','Longer reach. Great against an opponent walking in.'],
+        ['🪽','Wing','The strongest hit, but slower: pick the right moment.'],
+        ['🥚','Egg','When the SUPER meter is full the button blinks: it is the finishing move. In The Street it also fires the weapon you picked up.']
       ]
     }
   };
@@ -178,8 +178,8 @@
     firstWin: { icon:'🥚', fr:['Premier sang','Remporter un premier combat'], en:['First win','Win your first fight'] },
     streak3: { icon:'🔥', fr:['Coq en feu','Gagner 3 combats de suite'], en:['On fire','Win 3 fights in a row'] },
     perfect: { icon:'💎', fr:['Sans une plume froissée','Gagner avec tous ses PV'], en:['Flawless','Win at full health'] },
-    tactician: { icon:'🎭', fr:['Fin stratège','Briser une garde avec une feinte'], en:['Master tactician','Break a guard with a feint'] },
-    royal: { icon:'👑', fr:['Roi du poulailler','Terminer la Campagne Royale'], en:['King of the coop','Complete the Royal Campaign'] },
+    tactician: { icon:'🎭', fr:['Dur à cuire','Gagner un combat en difficulté DUR'], en:['Tough bird','Win a fight on HARD difficulty'] },
+    royal: { icon:'👑', fr:['Roi du poulailler','Battre le Grand Maître'], en:['King of the coop','Defeat the Grand Master'] },
     veteran: { icon:'🏅', fr:['Vétéran','Disputer 10 combats'], en:['Veteran','Play 10 fights'] }
   };
 
@@ -210,6 +210,8 @@
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const tr = key => I18N[lang][key];
+  const tl = window.CFText;                 // texte français → langue affichée (js/lang.js)
+  const L = (fr, en) => lang === 'fr' ? fr : en;
   const clamp = (n,min,max) => Math.max(min,Math.min(max,n));
   const randomInt = (min,max) => Math.floor(Math.random()*(max-min+1))+min;
 
@@ -310,7 +312,7 @@
       walletBtn.classList.add('holder');
       const symbol = unlockReason === 'ton' ? '💎' : unlockReason === 'stars' ? '⭐' : '◎';
       const balance = francBalance ? Number(francBalance).toLocaleString() : '?';
-      walletSub.textContent = unlockReason === 'stars' ? 'Unlocked via ⭐' : `${tr('walletConnected')} ${symbol} · ${balance} $FRANC`;
+      walletSub.textContent = unlockReason === 'stars' ? L('Débloqué avec ⭐','Unlocked via ⭐') : `${tr('walletConnected')} ${symbol} · ${balance} $FRANC`;
       $('#walletLock').innerHTML = lockSvg(true);
     }else if(walletLinked){
       walletBtn.classList.add('linked-no-token');
@@ -338,6 +340,9 @@
       const key = el.dataset.i18n;
       if(typeof tr(key) === 'string') el.textContent = tr(key);
     });
+    // Textes fixes de la page : le français d'origine est gardé dans data-l
+    $$('[data-l]').forEach(el => { if(!el.dataset.l) el.dataset.l = el.innerHTML; el.innerHTML = tl(el.dataset.l); });
+    renderStreetBest();
     $('#flagFr').classList.toggle('active',lang === 'fr');
     $('#flagEn').classList.toggle('active',lang === 'en');
     $('#soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
@@ -355,7 +360,7 @@
   }
 
   function screenTitle(name){
-    const map = { menu:'', campaign:tr('campaign'), arena:tr('arena'), duel:tr('duel'), profile:tr('profile'), realtime:'COMBAT', select:'SÉLECTION', battle:battle ? tr(`mode${capitalize(battle.mode)}`) : '' };
+    const map = { menu:'', campaign:tr('campaign'), arena:tr('arena'), duel:tr('duel'), profile:tr('profile'), realtime:tl('COMBAT'), select:tl('SÉLECTION'), battle:battle ? tr(`mode${capitalize(battle.mode)}`) : '' };
     return map[name] || '';
   }
 
@@ -791,7 +796,7 @@
     if(action.id === 'peck'){ attacker.energy=clamp(attacker.energy+13,0,100); attacker.special=clamp(attacker.special+12,0,100); }
     if(action.id === 'wing') attacker.special=clamp(attacker.special+16,0,100);
     if(action.id === 'feint') attacker.special=clamp(attacker.special+13,0,100);
-    const extras = [guardBreak ? (lang==='fr'?'GARDE BRISÉE !':'GUARD BROKEN!') : '', crit ? 'CRITIQUE !' : ''].filter(Boolean).join(' ');
+    const extras = [guardBreak ? (lang==='fr'?'GARDE BRISÉE !':'GUARD BROKEN!') : '', crit ? L('CRITIQUE !','CRITICAL!') : ''].filter(Boolean).join(' ');
     return {damage,missed:false,blocked,guardBreak,crit,text:extras?`💥 ${extras}`:''};
   }
 
@@ -1100,11 +1105,11 @@
     rtMode = mode;
     bindRtControls();
     $('#selectTitle').textContent =
-      mode === 'rooster' ? '🐓 COMBAT DE COQ' : mode === 'training' ? '🥊 ENTRAÎNEMENT LIBRE' : '🏆 COMBAT';
+      mode === 'rooster' ? `🐓 ${tl('COMBAT DE COQ')}` : mode === 'training' ? `🥊 ${tl('ENTRAÎNEMENT LIBRE')}` : `🏆 ${tl('COMBAT')}`;
     $('#selectIntro').textContent =
-      mode === 'training' ? 'Affronte Kung Fu Man et règle l’intensité.'
+      tl(mode === 'training' ? 'Affronte Kung Fu Man et règle l’intensité.'
       : mode === 'rooster' ? 'Les coqs s’affrontent. L’IA prend un combattant au hasard.'
-      : 'Choisis l’intensité, puis ton adversaire.';
+      : "Choisis l'intensité, puis ton adversaire.");
     renderDiff();
     renderRoster();
     showScreen('select');
@@ -1117,8 +1122,8 @@
   function renderXpBanner(){
     const next = rtRoster().find(e => !rtUnlocked(e) && e.xp > profile.xp);
     $('#xpBanner').innerHTML = next
-      ? `🪶 <b>${profile.xp} XP</b> — encore <b>${Math.max(0, next.xp - profile.xp)} XP</b> pour ${next.name}`
-      : `🪶 <b>${profile.xp} XP</b> — tous les combattants accessibles sont débloqués`;
+      ? `🪶 <b>${profile.xp} XP</b> — ${L('encore','')} <b>${Math.max(0, next.xp - profile.xp)} XP</b> ${L('pour','to unlock')} ${tl(next.name)}`
+      : `🪶 <b>${profile.xp} XP</b> — ${tl('tous les combattants accessibles sont débloqués')}`;
   }
 
   function renderRoster(){
@@ -1127,19 +1132,19 @@
     const list = rtMode === 'training' ? [FIGHT_ROSTER[0]] : rtRoster();
     root.innerHTML = list.map((e, i) => {
       const ok = rtUnlocked(e);
-      const need = !isHolder ? 'Réservé aux holders $FRANC'
-                 : profile.xp < e.xp ? `${e.xp} XP requis` : '';
+      const need = !isHolder ? tl('Réservé aux holders $FRANC')
+                 : profile.xp < e.xp ? L(`${e.xp} XP requis`,`${e.xp} XP needed`) : '';
       return `<button class="fighter-card ${ok?'':'locked'}" type="button" data-fighter-idx="${i}" ${ok?'':'disabled'}>
         ${ok?'':`<span class="card-lock">${lockSvg(false)}</span>`}
         <canvas data-portrait="${i}" width="80" height="90"></canvas>
-        <b>${e.name}</b>
-        <small>${e.desc}</small>
+        <b>${tl(e.name)}</b>
+        <small>${tl(e.desc)}</small>
         ${ok?'':`<span class="req">${need}</span>`}
       </button>`;
     }).join('');
     $$('[data-fighter-idx]', root).forEach(btn => btn.addEventListener('click', () => {
       const e = list[Number(btn.dataset.fighterIdx)];
-      if(!rtUnlocked(e)){ toast(!isHolder ? tr('actionLocked') : `Il te faut ${e.xp} XP.`); return; }
+      if(!rtUnlocked(e)){ toast(!isHolder ? tr('actionLocked') : L(`Il te faut ${e.xp} XP.`,`You need ${e.xp} XP.`)); return; }
       rtOpponent = e; askRotate();
     }));
     drawPortraits(list);
@@ -1191,12 +1196,12 @@
   function setLightLabel(playerId){
     const beak = playerId !== 'coqfu' && playerId !== 'kfm' && playerId !== 'kfm720';
     const el = $('#btnLightLabel');
-    if(el) el.textContent = beak ? 'BEC' : 'POING';
+    if(el) el.textContent = tl(beak ? 'BEC' : 'POING');
   }
 
   function startFight(){
     closeRotate();
-    if(!window.ChickenArena){ toast('Moteur indisponible'); return; }
+    if(!window.ChickenArena){ toast(tl('Moteur indisponible')); return; }
     const d = DIFFS[rtDiff], e = rtOpponent || rtRoster()[0];
     // En combat de coq, l'IA prend un combattant au hasard.
     const enemy = rtMode === 'rooster'
@@ -1204,7 +1209,7 @@
       : e;
     const playerId = rtMode === 'rooster' ? (rtOpponent?.id || 'coqfu') : 'coqfu';
 
-    $('#rtLadderBadge').textContent = `${d.label} — ${enemy.name.toUpperCase()}`;
+    $('#rtLadderBadge').textContent = `${tl(d.label)} — ${tl(enemy.name).toUpperCase()}`;
     // Coq Fu Man se bat avec un corps d'humain : il donne des poings, pas des
     // coups de bec. Les vrais coqs gardent leur bec.
     setLightLabel(playerId);
@@ -1217,39 +1222,46 @@
       playerId, enemyId: enemy.id, enemyPal: enemy.pal,
       decor: DECORS[enemy.decor] || DECORS.dojo,
       enemySkin: enemy.skin,
-      playerName:'COQ FU MAN', enemyName: enemy.name.toUpperCase(),
+      playerName:'COQ FU MAN', enemyName: tl(enemy.name).toUpperCase(),
       playerStats:{ hp:210, power:1, defense:1 },
       enemyStats:{ hp:Math.round(enemy.hp * d.ehpMul), power:enemy.pow * d.epowMul,
                    defense:d.edefMul, ai:d.ai },
       time:60, best:2,
       onEnd: rtOnEnd
     });
-    setTimeout(() => toast(`💬 ${pick(TAUNTS.intro)}`), 900);
+    setTimeout(() => toast(`💬 ${tl(pick(TAUNTS.intro))}`), 900);
   }
 
   function rtOnEnd(result){
     rtActive = false;
     const d = DIFFS[rtDiff], e = rtOpponent || rtRoster()[0];
+    if(++profile.fights >= 10) profile.achievements.veteran = true;
     if(result.win){
       const gain = Math.round(60 * d.xpMul * (1 + (e.xp/3000)));
       const before = profile.xp;
       profile.xp += gain; profile.feathers += Math.round(gain/3);
       profile.wins++; profile.streak++;
       profile.bestStreak = Math.max(profile.bestStreak, profile.streak);
+      const ach = profile.achievements;
+      ach.firstWin = true;
+      if(profile.bestStreak >= 3) ach.streak3 = true;
+      if(result.flawless) ach.perfect = true;
+      if(rtDiff === 'hard') ach.tactician = true;
+      if(rtMode === 'fight' && e.id === 'kfm720') ach.royal = true;
       saveProfile(); renderProfile();
       // Déblocages atteints grâce à ce gain
       const freshly = rtRoster().filter(x => x.holder && x.xp > before && x.xp <= profile.xp);
       const unlockTxt = freshly.length && isHolder
-        ? `<p><b>🔓 DÉBLOQUÉ : ${freshly.map(x=>x.name).join(', ')}</b></p>` : '';
+        ? `<p><b>🔓 ${tl('DÉBLOQUÉ :')} ${freshly.map(x=>tl(x.name)).join(', ')}</b></p>` : '';
       confetti(); playSound('win'); haptic('success');
       showModal(`<div style="font-size:52px">🏆</div>
         <h2>${tr('victory')}</h2>
-        <p>💬 « ${pick(TAUNTS.lose)} »</p>
+        <p>💬 « ${tl(pick(TAUNTS.lose))} »</p>
         <div class="reward-line"><span class="reward-chip">+${gain} XP</span><span class="reward-chip">🪶 +${Math.round(gain/3)}</span></div>
         ${unlockTxt}
         <div class="modal-actions">
-          <button class="modal-btn green" data-modal-action="rtRetry">REJOUER</button>
-          <button class="modal-btn purple" data-modal-action="rtSelect">CHOISIR UN ADVERSAIRE</button>
+          <button class="modal-btn green" data-modal-action="rtRetry">${tl('REJOUER')}</button>
+          <button class="modal-btn purple" data-modal-action="rtSelect">${tl('CHOISIR UN ADVERSAIRE')}</button>
           <button class="modal-btn orange" data-modal-action="rtMenu">${tr('menu')}</button>
         </div>`);
     }else{
@@ -1258,11 +1270,11 @@
       playSound('lose'); haptic('error');
       showModal(`<div style="font-size:52px">💀</div>
         <h2>GAME OVER</h2>
-        <p>💬 « ${pick(TAUNTS.win)} »</p>
+        <p>💬 « ${tl(pick(TAUNTS.win))} »</p>
         <div class="reward-line"><span class="reward-chip">+10 XP</span></div>
         <div class="modal-actions">
-          <button class="modal-btn green" data-modal-action="rtRetry">REJOUER</button>
-          <button class="modal-btn purple" data-modal-action="rtSelect">CHOISIR UN ADVERSAIRE</button>
+          <button class="modal-btn green" data-modal-action="rtRetry">${tl('REJOUER')}</button>
+          <button class="modal-btn purple" data-modal-action="rtSelect">${tl('CHOISIR UN ADVERSAIRE')}</button>
           <button class="modal-btn orange" data-modal-action="rtMenu">${tr('menu')}</button>
         </div>`);
     }
@@ -1272,11 +1284,11 @@
   function rtBack(){
     if(!rtActive){ rtToSelect(); return; }
     showModal(`<div style="font-size:48px">🏳️</div>
-      <h2>ABANDON DU COMBAT ?</h2>
-      <p>Quitter maintenant compte comme une défaite.</p>
+      <h2>${tl('ABANDON DU COMBAT ?')}</h2>
+      <p>${tl('Quitter maintenant compte comme une défaite.')}</p>
       <div class="modal-actions">
-        <button class="modal-btn orange" data-modal-action="rtForfeit">OUI, J’ABANDONNE</button>
-        <button class="modal-btn purple" data-modal-action="close">CONTINUER LE COMBAT</button>
+        <button class="modal-btn orange" data-modal-action="rtForfeit">${tl('OUI, J’ABANDONNE')}</button>
+        <button class="modal-btn purple" data-modal-action="close">${tl('CONTINUER LE COMBAT')}</button>
       </div>`);
   }
   function rtForfeit(){
@@ -1287,10 +1299,10 @@
     playSound('lose'); haptic('error');
     showModal(`<div style="font-size:52px">💀</div>
       <h2>GAME OVER</h2>
-      <p>Tu as abandonné le combat.</p>
+      <p>${tl('Tu as abandonné le combat.')}</p>
       <div class="modal-actions">
-        <button class="modal-btn green" data-modal-action="rtRetry">REJOUER</button>
-        <button class="modal-btn purple" data-modal-action="rtSelect">CHOISIR UN ADVERSAIRE</button>
+        <button class="modal-btn green" data-modal-action="rtRetry">${tl('REJOUER')}</button>
+        <button class="modal-btn purple" data-modal-action="rtSelect">${tl('CHOISIR UN ADVERSAIRE')}</button>
         <button class="modal-btn orange" data-modal-action="rtMenu">${tr('menu')}</button>
       </div>`);
   }
@@ -1310,11 +1322,11 @@
 
   /** LA STREET : progression en ville, vagues d'ennemis, armes ramassées. */
   function startStreet(){
-    if(!window.ChickenArena || !window.ChickenStreet){ toast('Moteur indisponible'); return; }
+    if(!window.ChickenArena || !window.ChickenStreet){ toast(tl('Moteur indisponible')); return; }
     bindRtControls();
     rtMode = 'street'; rtActive = true;
     const lives = window.ChickenStreet.livesFor(isHolder);
-    $('#rtLadderBadge').textContent = `LA STREET — ${lives} VIE${lives>1?'S':''}`;
+    $('#rtLadderBadge').textContent = `${tl('LA STREET')} — ${lives} ${L('VIE','LI')}${lives>1?L('S','VES'):L('','FE')}`;
     ChickenArena.muted = !soundEnabled;
     ChickenArena.resetTouch();
     setLightLabel('coqfu');
@@ -1330,7 +1342,7 @@
       enemyStats:{ hp:40, power:0.9, defense:1, ai:0.35 },
       onEnd: streetOnEnd
     });
-    setTimeout(()=>toast('🌃 Bienvenue dans La Street. Ramasse ce qui tombe.'), 900);
+    setTimeout(()=>toast(tl('🌃 Bienvenue dans La Street. Ramasse ce qui tombe.')), 900);
   }
 
   /** Affiche le record d'éliminations sur le bouton du menu. */
@@ -1338,8 +1350,8 @@
     const el = $('#streetSub'); if(!el) return;
     const best = window.ChickenStreet?.bestKills?.() || 0;
     el.textContent = best > 0
-      ? `Record : ${best} ennemi${best>1?'s':''} éliminé${best>1?'s':''}`
-      : 'Ville sombre — avance, ramasse, survis';
+      ? L(`Record : ${best} ennemi${best>1?'s':''} éliminé${best>1?'s':''}`, `Best: ${best} ${best>1?'enemies':'enemy'} down`)
+      : tl('Ville sombre — avance, ramasse, survis');
   }
 
   function streetOnEnd(r){
@@ -1351,12 +1363,12 @@
     renderStreetBest();
     playSound('lose'); haptic('error');
     showModal(`<div style="font-size:52px">${record ? '🏆' : '🌃'}</div>
-      <h2>${record ? 'NOUVEAU RECORD !' : 'FIN DE PARCOURS'}</h2>
-      <p>Tu as descendu <b>${r.metres ?? 0} m</b> de rue et laissé <b>${r.killed}</b> corps derrière toi.</p>
-      ${record ? '' : `<p style="font-size:12px;color:var(--muted);margin-top:-6px">Ton record : <b>${window.ChickenStreet.bestKills()}</b></p>`}
+      <h2>${tl(record ? 'NOUVEAU RECORD !' : 'FIN DE PARCOURS')}</h2>
+      <p>${L(`Tu as descendu <b>${r.metres ?? 0} m</b> de rue et laissé <b>${r.killed}</b> corps derrière toi.`,`You walked <b>${r.metres ?? 0} m</b> down the street and left <b>${r.killed}</b> bodies behind.`)}</p>
+      ${record ? '' : `<p style="font-size:12px;color:var(--muted);margin-top:-6px">${L('Ton record :','Your best:')} <b>${window.ChickenStreet.bestKills()}</b></p>`}
       <div class="reward-line"><span class="reward-chip">+${gain} XP</span><span class="reward-chip">🪶 +${Math.round(gain/4)}</span></div>
       <div class="modal-actions">
-        <button class="modal-btn green" data-modal-action="streetRetry">RETOURNER DANS LA RUE</button>
+        <button class="modal-btn green" data-modal-action="streetRetry">${tl('RETOURNER DANS LA RUE')}</button>
         <button class="modal-btn purple" data-modal-action="rtMenu">${tr('menu')}</button>
       </div>`);
   }
@@ -1390,7 +1402,7 @@
       btn.disabled = !ready;
       btn.classList.toggle('ready', ready);
       const lbl = btn.querySelector('b');
-      if(lbl) lbl.textContent = held ? held.name : 'ŒUF';
+      if(lbl) lbl.textContent = tl(held ? held.name : 'ŒUF');
       btn.firstChild.textContent = held ? held.icon : '🥚';
     }, 200);
     $$('#diffRow .diff-btn').forEach(b => b.addEventListener('click', () => {
@@ -1465,7 +1477,7 @@
     $('#realtimeBtn').addEventListener('click',()=>openSelect('fight'));
     $('#freeTrainingBtn').addEventListener('click',()=>openSelect('training'));
     $('#roosterFightBtn').addEventListener('click',()=>openSelect('rooster'));
-    $('#duelOnlineBtn').addEventListener('click',()=>toast('Duel en ligne : bientôt disponible !'));
+    $('#duelOnlineBtn').addEventListener('click',()=>toast(tl('Duel en ligne : bientôt disponible !')));
     $('#streetBtn').addEventListener('click',startStreet);
     $('#walletBtn').addEventListener('click',goWallet);
     $('#flagFr').addEventListener('click',()=>setLang('fr'));
