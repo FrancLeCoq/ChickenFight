@@ -1,7 +1,7 @@
-const CACHE = 'chickenfight-v4.0.0';
+const CACHE = 'chickenfight-v4.1.0';
 // Le code change à chaque livraison : réseau d'abord, cache en secours.
 const CORE = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'js/lang.js', 'js/app.js',
-  'js/art/rig.js', 'js/art/beasts.js', 'js/art/bird.js', 'js/art/anim.js', 'js/art/stages.js', 'js/art/city.js', 'js/fighters.js', 'js/fx.js', 'js/sound.js', 'js/street.js', 'js/engine.js'];
+  'js/art/rig.js', 'js/art/beasts.js', 'js/art/bird.js', 'js/art/anim.js', 'js/art/stages.js', 'js/art/city.js', 'js/fighters.js', 'js/fx.js', 'js/sound.js', 'js/street.js', 'js/engine.js', 'js/tuto.js'];
 // Les images ne bougent presque jamais : cache d'abord.
 const ASSETS = ['assets/francis-default.webp', 'assets/francis-happy.webp', 'assets/francis-sad.webp', 'assets/icon-192.png', 'assets/icon-512.png'];
 
