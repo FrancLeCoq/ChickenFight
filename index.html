@@ -120,6 +120,7 @@
         <button class="diff-btn active" type="button" data-diff="medium"><b data-l>MOYEN</b><small data-l>Combat équilibré</small></button>
         <button class="diff-btn" type="button" data-diff="hard"><b data-l>DUR</b><small data-l>Aucun répit</small></button>
       </div>
+      <div class="help-row"><button type="button" id="bookBtn">📖 <b data-l>CARNET DE COUPS</b></button><button type="button" id="tutoBtn">🎓 <b data-l>REVOIR LE TUTORIEL</b></button></div>
       <div class="rivals" id="fightRoster"></div>
       <h3 class="sub-title" data-i18n="evolutions">MÉTAMORPHOSES</h3>
       <div class="evo-strip" id="selectEvos"></div>
@@ -127,10 +128,16 @@
 
     <section class="screen realtime-screen" id="screen-realtime" data-screen="realtime">
       <div class="rt-topline">
-        <button class="rt-back" id="rtBackBtn" type="button" aria-label="Retour">⬅️</button>
+        <div class="rt-tools"><button class="rt-back" id="rtBackBtn" type="button" aria-label="Retour">⬅️</button>
+        <button class="rt-back" id="rtBookBtn" type="button" aria-label="Carnet de coups">📖</button></div>
         <span class="mode-badge" id="rtLadderBadge">COMBAT</span>
       </div>
       <div class="rt-stage"><canvas id="rtCanvas" width="640" height="360"></canvas></div>
+      <div class="tuto hidden" id="tuto" role="status">
+        <canvas id="tutoFace" width="180" height="180"></canvas>
+        <div class="tuto-bubble"><p id="tutoText"></p>
+          <div class="tuto-foot"><span id="tutoDots"></span><button id="tutoSkip" type="button" data-l>PASSER</button><button class="modal-btn green hidden" id="tutoNext" type="button"></button></div></div>
+      </div>
       <div class="rt-controls">
         <div class="rt-pad" id="rtPad">
           <button class="rt-dir rt-up" data-dir="up" aria-label="Sauter">▲</button>
@@ -147,7 +154,7 @@
           <button class="rt-atk rt-egg" id="eggBtn" data-btn="super" disabled>🥚<b>ŒUF</b></button>
         </div>
       </div>
-      <p class="rt-hint" data-l>Clavier : ◀▶ déplacer · ▲ saut · ▼ bas · J bec · K aile · L patte · Espace œuf (jauge pleine)</p>
+      <p class="rt-hint" data-l>Clavier : flèches pour bouger · J bec · K aile · L patte · Espace œuf (jauge pleine)</p>
     </section>
   </main>
 
@@ -187,6 +194,7 @@
   <script src="js/sound.js" defer></script>
   <script src="js/street.js" defer></script>
   <script src="js/engine.js" defer></script>
+  <script src="js/tuto.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
     lang: 'flc_lang', holder: 'flc_holder', balance: 'flc_balance', reason: 'flc_reason',
     walletLinked: 'flc_walletLinked', profile: 'flc_fight_profile_v1', sound: 'flc_fight_sound'
   };
-  const { F, LADDER, EVOS, portrait, evoFor } = window.CFFighters;
+  const { F, LADDER, EVOS, COMBOS, portrait, evoFor } = window.CFFighters;
 
   const I18N = {
     fr: {
@@ -25,10 +25,11 @@
       titles: ['Coq débutant','Combattant du poulailler','Coq aguerri','Champion de la basse-cour','Coq légendaire'],
       rules: [
         ['🕹️','Se déplacer','◀ ▶ pour avancer ou reculer, ▲ pour sauter, ▼ pour s’accroupir. Reculer = se mettre en garde.'],
-        ['🥊','Bec','Rapide et sûr : enchaîne bec, bec, patte. ▲ + bec : uppercut. ▶ + bec : charge.'],
+        ['🔥','Enchaîner','Trois touches à la suite, sans se presser : BEC BEC PATTE lance l’Ouragan. Tout est dans le carnet de coups 📖.'],
+        ['👊','Coup double','Deux touches ensemble, pour un tiers de jauge : BEC + AILE ou BEC + PATTE.'],
+        ['🥊','Bec','Rapide et sûr. ▲ + bec : uppercut. De loin, ▶ + bec : charge.'],
         ['🪽','Aile','Le coup le plus fort, mais plus lent. ▲ + aile : saut périlleux. ▼ + aile : projectile de ta forme actuelle.'],
         ['🦵','Patte','Touche plus loin. ▼ + patte : pirouette qui fait tomber. En l’air : coup plongeant.'],
-        ['💥','Œuf explosif','Glisse ▼ puis ▶ et frappe avec le bec.'],
         ['🥚','Coup fatal','Quand la jauge est pleine, le bouton ŒUF clignote. Dans La Street, il utilise l’arme ramassée (appui long pour les pouvoirs).'],
         ['👑','Évoluer','Bats le chat pour devenir Valet, le singe pour Capitaine, le coq royal pour Roi. En DUR, bats les sept rivaux : le Phénix s’éveille.']
       ]
@@ -47,10 +48,11 @@
       titles: ['Beginner Rooster','Coop Fighter','Seasoned Rooster','Barnyard Champion','Legendary Rooster'],
       rules: [
         ['🕹️','Move','◀ ▶ to step forward or back, ▲ to jump, ▼ to crouch. Moving back = guarding.'],
-        ['🥊','Peck','Fast and safe: chain peck, peck, kick. ▲ + peck: uppercut. ▶ + peck: charge.'],
+        ['🔥','Combos','Three buttons in a row, no rush: PECK PECK KICK unleashes the Hurricane. They are all in the move book 📖.'],
+        ['👊','Double hit','Two buttons together, for a third of the meter: PECK + WING or PECK + KICK.'],
+        ['🥊','Peck','Fast and safe. ▲ + peck: uppercut. From afar, ▶ + peck: charge.'],
         ['🪽','Wing','The strongest hit, but slower. ▲ + wing: somersault. ▼ + wing: projectile of your current form.'],
         ['🦵','Kick','Longer reach. ▼ + kick: spinning sweep that knocks down. In the air: dive kick.'],
-        ['💥','Egg bomb','Slide ▼ then ▶ and peck.'],
         ['🥚','Finisher','When the meter is full the EGG button blinks. In The Street it fires the weapon you picked up (hold it for powers).'],
         ['👑','Evolve','Beat the cat to become a Jack, the monkey for Captain, the royal rooster for King. Beat all seven on HARD and the Phoenix awakens.']
       ]
@@ -380,13 +382,33 @@
   function closeRotate(){ $('#rotateOverlay').classList.remove('show'); $('#rotateOverlay').setAttribute('aria-hidden','true'); }
 
   function startFight(){
-    closeRotate(); if(rtMode === 'street'){ startStreet(); return; }
+    closeRotate(); if(!window.CFTuto.seen()){ startTuto(startFight); return; } if(rtMode === 'street'){ startStreet(); return; }
     const d = DIFFS[rtDiff], id = rtOpponent;
     $('#rtLadderBadge').textContent = `${tl(d.label)} — ${tl(F[id].name).toUpperCase()}`;
     window.CFSound.set(soundEnabled); window.CFSound.unlock(); rtActive = true; showScreen('realtime');
     ChickenArena.start({ canvas:$('#rtCanvas'), mode: rtMode === 'training' ? 'training' : 'duel', playerId:currentForm(), enemyId:id, vs: rtMode !== 'training',
-      enemy:{ ai:d.ai, pow:d.pow, hp:Math.round(F[id].hp*d.hp) }, time:90, best:2, onEnd:rtOnEnd });
+      enemy:{ ai:d.ai, pow:d.pow, hp:Math.round(F[id].hp*d.hp) }, time:90, best:2, assist: rtDiff === 'easy', onEnd:rtOnEnd });
     if(rtMode !== 'training') setTimeout(() => rtActive && toast(`💬 ${tl(QUOTES[id][0])}`), 2500);
+  }
+
+  // ── Tutoriel et carnet de coups ───────────────────────────────
+  function startTuto(then){
+    closeRotate(); $('#rtLadderBadge').textContent = tl('TUTORIEL'); window.CFSound.set(soundEnabled); window.CFSound.unlock(); rtActive = true; showScreen('realtime');
+    ChickenArena.start({ canvas:$('#rtCanvas'), mode:'tutorial', playerId:currentForm(), enemyId:'noir', vs:false, onEvent:window.CFTuto.event }); ChickenArena._test.skip();
+    window.CFTuto.start({ form:currentForm(), onDone(){ window.ChickenArena.stop(); rtActive = false; then(); } });
+  }
+  const KEYCAP = { L:['BEC','peck'], H:['AILE','wing'], K:['PATTE','kick'] };
+  const cap = l => `<kbd class="k-${KEYCAP[l][1]}">${tl(KEYCAP[l][0])}</kbd>`;
+  const SIMPLE = [['▲','L','Uppercut'],['▲','H','Saut périlleux'],['▼','K','Pirouette'],['▼','H','Projectile'],['▶','L','Charge (de loin)']];
+  function openBook(){
+    if(rtActive) window.ChickenArena.pause(true); const row = (keys,name,desc) => `<div class="move"><span class="keys">${keys}</span><b>${name}</b>${desc?`<small>${desc}</small>`:''}</div>`;
+    showModal(`<h2>📖 ${tl('CARNET DE COUPS')}</h2>
+      <h3>${tl('Enchaînements : l’un après l’autre')}</h3>${COMBOS.filter(c=>c.seq).map(c=>row([...c.seq].map(cap).join('<i>›</i>'),tl(c.name),tl(c.desc))).join('')}
+      <h3>${tl('Coups doubles : ensemble, un tiers de jauge')}</h3>${COMBOS.filter(c=>c.duo).map(c=>row([...c.duo].map(cap).join('<i>+</i>'),tl(c.name),tl(c.desc))).join('')}
+      <h3>${tl('Coup fatal : jauge pleine')}</h3>${row(`<kbd class="k-egg">${tl('ŒUF')}</kbd>`,tl(EVOS.find(e=>e.id===currentForm()).perk),'')}
+      <h3>${tl('Coups dirigés')}</h3>${SIMPLE.map(([d,l,n])=>row(`<kbd>${d}</kbd><i>+</i>${cap(l)}`,tl(n),'')).join('')}
+      <div class="modal-actions book-end"><button class="modal-btn green" data-modal-action="close">${tl(rtActive?'REPRENDRE':'FERMER')}</button></div>`);
+    $('#modalContent').scrollTop = 0;
   }
 
   function award(id){ if(profile.achievements[id]) return; profile.achievements[id] = true; const a = ACHIEVEMENTS[id]; setTimeout(() => toast(`${a.icon} ${tr('newAchievement')}${colon()} ${a[lang][0]}`), 1200); }
@@ -418,6 +440,7 @@
   /** Retour pendant un combat : pause, confirmation puis GAME OVER. */
   function rtBack(){
     if(!rtActive){ goMenu(); return; } window.ChickenArena.pause(true);
+    if(window.CFTuto.active()){ window.CFTuto.stop(); window.ChickenArena.stop(); rtActive = false; goMenu(); return; }
     if(rtMode === 'training'){ window.ChickenArena.stop(); rtActive = false; ACTIONS.select(); return; }
     showModal(`<div class="modal-ico">🏳️</div><h2>${tl('ABANDON DU COMBAT ?').replace(' ?','&nbsp;?')}</h2><p>${tl('Quitter maintenant compte comme une défaite.')}</p>
       <div class="modal-actions"><button class="modal-btn orange" data-modal-action="forfeit">${tl('OUI, J’ABANDONNE')}</button>
@@ -474,20 +497,26 @@
   function bindRtControls(){
     if(rtBound) return; rtBound = true;
     const press = (key,on) => window.ChickenArena?.setTouch(key,on);
-    $$('#rtPad .rt-dir').forEach(btn=>{
-      const dir = btn.dataset.dir;
-      const down = e=>{ e.preventDefault(); btn.classList.add('on'); press(dir,true); };
-      const up   = e=>{ e.preventDefault(); btn.classList.remove('on'); press(dir,false); };
-      btn.addEventListener('pointerdown',down);
-      btn.addEventListener('pointerup',up); btn.addEventListener('pointerleave',up); btn.addEventListener('pointercancel',up);
-    });
-    $$('#rtButtons .rt-atk').forEach(btn=>{
-      const b = btn.dataset.btn;
-      const down = e=>{ e.preventDefault(); press(b,true); };
-      const up   = e=>{ e.preventDefault(); press(b,false); };
-      btn.addEventListener('pointerdown',down);
-      btn.addEventListener('pointerup',up); btn.addEventListener('pointerleave',up); btn.addEventListener('pointercancel',up);
-    });
+    // Croix : le pouce glisse d'une flèche à l'autre sans se lever, diagonales comprises
+    const pad = $('#rtPad'), dirs = new Map(); let padId = null;
+    $$('.rt-dir',pad).forEach(b => dirs.set(b.dataset.dir,b));
+    const steer = e => { const r = pad.getBoundingClientRect(), x = (e.clientX-r.left-r.width/2)/(r.width/2), y = (e.clientY-r.top-r.height/2)/(r.height/2), m = Math.hypot(x,y); set({ right:m>.22&&x>m*.42, left:m>.22&&x<-m*.42, down:m>.22&&y>m*.5, up:m>.3&&y<-m*.5 }); };
+    const set = o => dirs.forEach((b,d) => { const on = !!o[d]; if(b.classList.contains('on') !== on){ b.classList.toggle('on',on); press(d,on); } });
+    pad.addEventListener('pointerdown', e => { e.preventDefault(); padId = e.pointerId; try{ pad.setPointerCapture(padId); }catch{} steer(e); });
+    pad.addEventListener('pointermove', e => { if(e.pointerId === padId) steer(e); });
+    ['pointerup','pointercancel','lostpointercapture'].forEach(t => pad.addEventListener(t, e => { if(e.pointerId === padId){ padId = null; set({}); } }));
+    // Toute la zone est tactile : le bouton le plus proche répond, et un pouce
+    // posé entre BEC et un voisin appuie sur les deux (coup double).
+    const zone = $('#rtButtons'), atk = $$('.rt-atk', zone), held = new Map();
+    const pickBtns = (x,y,slide) => {
+      const d = atk.filter(b => !b.disabled).map(b => { const r = b.getBoundingClientRect(); return { b, r:r.width/2, d:Math.hypot((x-r.left-r.width/2)/(r.width/2), (y-r.top-r.height/2)/(r.height/2)) }; }).sort((p,q) => p.d-q.d);
+      if(!d[0] || d[0].d > 1.6) return []; const [p,q] = d, pair = !slide && q && q.d-p.d < .32 && [p,q].some(o => o.b.dataset.btn === 'light') && [p,q].every(o => o.b.dataset.btn !== 'super');
+      return pair ? [p.b,q.b] : [p.b];
+    };
+    const apply = (id,next) => { const prev = held.get(id) || []; prev.filter(b => !next.includes(b)).forEach(b => { b.classList.remove('on'); press(b.dataset.btn,false); }); next.filter(b => !prev.includes(b)).forEach(b => { b.classList.add('on'); press(b.dataset.btn,true); }); next.length ? held.set(id,next) : held.delete(id); };
+    zone.addEventListener('pointerdown', e => { e.preventDefault(); try{ zone.setPointerCapture(e.pointerId); }catch{} apply(e.pointerId, pickBtns(e.clientX,e.clientY,false)); });
+    zone.addEventListener('pointermove', e => { const h = held.get(e.pointerId); if(!h || h.length > 1) return; const n = pickBtns(e.clientX,e.clientY,true); if(n[0] && n[0] !== h[0]) apply(e.pointerId,n); });
+    ['pointerup','pointercancel','lostpointercapture'].forEach(t => zone.addEventListener(t, e => apply(e.pointerId,[])));
     $('#rtBackBtn').addEventListener('click', rtBack);
     // Le bouton ŒUF suit la jauge de super : grisé, puis clignotant à 100 %.
     setInterval(() => {
@@ -551,6 +580,9 @@
     $('#freeTrainingBtn').addEventListener('click', () => openSelect('training'));
     $('#realtimeBtn').addEventListener('click', () => openSelect('fight'));
     $('#streetBtn').addEventListener('click', openStreet);
+    $('#bookBtn').addEventListener('click', openBook); $('#rtBookBtn').addEventListener('click', openBook);
+    $('#tutoBtn').addEventListener('click', () => { const m = rtMode; startTuto(() => { screenStack = ['menu']; showScreen('select', false); openSelect(m); }); });
+    $('#tutoSkip').addEventListener('click', () => window.CFTuto.finish()); $('#tutoNext').addEventListener('click', () => window.CFTuto.next());
     $('#duelOnlineBtn').addEventListener('click', () => toast(tl('Duel en ligne : bientôt disponible !')));
     $('#walletBtn').addEventListener('click', goWallet);
     $('#flagFr').addEventListener('click', () => setLang('fr'));

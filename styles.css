@@ -276,3 +276,39 @@ h1{font-family:"Bangers",cursive;font-size:52px;letter-spacing:3px;line-height:.
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 /* Rien de flou ni d'animé derrière l'arène : tout le budget va au combat. */
 body.fighting .ambient{display:none}
+
+/* ══════ Tutoriel de Francis ══════ */
+.tuto{will-change:transform;display:grid;grid-template-columns:84px 1fr;gap:6px;align-items:end;margin-top:10px;animation:pop .28s cubic-bezier(.2,1.35,.55,1)}
+.tuto canvas{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#ffb14a,#7c2d12);border:3px solid var(--gold)}
+.tuto-bubble{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:158px;box-sizing:border-box;background:#fffaf0;color:#2a1240;border-radius:18px;padding:11px 14px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.tuto-bubble::before{content:"";position:absolute;left:-11px;bottom:26px;border:7px solid transparent;border-right-color:#fffaf0}
+.tuto-bubble p{margin:0;font-size:15px;line-height:1.35;font-weight:600}.tuto-bubble p b{color:#c2410c}
+.tuto-foot{display:flex;align-items:center;gap:8px;margin-top:7px}#tutoDots{display:flex;gap:4px;flex:1}
+#tutoDots i{width:8px;height:8px;border-radius:50%;background:#dccfe6}#tutoDots i.ok{background:#22a24a}#tutoDots i.on{background:#ea580c;transform:scale(1.25)}
+#tutoSkip{border:0;background:none;color:#6b4d80;font-size:13px;font-weight:600;text-decoration:underline;padding:8px;cursor:pointer}
+.tuto-foot .modal-btn{padding:8px 16px;color:#fff}
+.tuto.good .tuto-bubble{background:#d9ffe0}.tuto.good .tuto-bubble::before{border-right-color:#d9ffe0}.tuto.good p{font-size:19px}.tuto.good p b{color:#15803d}
+.tuto-glow{animation:tutoGlow .7s ease-in-out infinite!important;z-index:3;will-change:transform;box-shadow:0 0 0 4px #fff,0 0 20px 8px #ffd54a!important}
+@keyframes tutoGlow{0%,100%{transform:none}50%{transform:scale(1.13)}}
+.rt-pad,.rt-buttons{touch-action:none}.rt-pad .rt-dir,.rt-buttons .rt-atk{pointer-events:none}
+.rt-atk.on{transform:scale(.92);filter:brightness(1.35)}
+.rt-atk b{font-size:12px}
+.rt-tools{display:flex;gap:8px}
+.help-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.help-row button{border:2px solid var(--line);border-radius:14px;background:linear-gradient(150deg,#4a2590,#2a1255);padding:11px 6px;cursor:pointer;font-size:16px}
+.help-row b{font-family:"Bangers",cursive;font-weight:400;letter-spacing:.7px;font-size:15px}
+/* Carnet de coups */
+.modal h3{font-family:"Bangers",cursive;font-weight:400;color:#fff;letter-spacing:.8px;font-size:17px;margin:12px 0 6px;text-align:left}
+.move{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;align-items:center;text-align:left;background:rgba(255,255,255,.06);border-radius:12px;padding:7px 9px;margin-bottom:5px}
+.move .keys{grid-row:span 2;display:flex;align-items:center;gap:3px;min-width:158px}.move i{font-style:normal;color:var(--muted);font-weight:700}
+.move b{font-family:"Bangers",cursive;font-weight:400;color:var(--gold);letter-spacing:.6px;font-size:16px;align-self:end}.move b:last-child{grid-row:span 2;align-self:center}.move small{font-size:11.5px;color:#e2d3f5;line-height:1.25;align-self:start}
+kbd{font-family:"Bangers",cursive;font-size:13px;letter-spacing:.4px;border-radius:999px;padding:4px 9px;background:#4c1d95;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.k-peck{background:#15803d}.k-wing{background:#0369a1}.k-kick{background:#be1f45}.k-egg{background:#b45309}
+.book-end.modal-actions{grid-template-columns:1fr}
+.book-end{position:sticky;bottom:-22px;padding:10px 0 4px;background:linear-gradient(transparent,#2a0f55 35%)}
+@media (orientation: landscape) and (max-height: 560px){
+  .tuto{position:absolute;z-index:18;top:62px;left:50%;transform:translateX(-50%);width:min(500px,60vw);margin:0;grid-template-columns:70px 1fr;animation:none}
+  .tuto canvas{width:70px;height:70px}.tuto-bubble p{font-size:14px}.tuto-bubble{padding:8px 12px;height:auto}.tuto-foot{margin-top:3px}#tutoSkip{padding:5px 8px}
+  .rt-tools{flex-direction:column;margin-top:62px}.rt-tools .rt-back{margin-top:0}
+  .rt-pad{width:150px;height:150px}.rt-buttons{width:160px;height:160px}
+}

@@ -64,6 +64,18 @@
     { id: 'phenix', need: 14, perk: 'Boule de feu et envol du phénix' }
   ];
 
+  /** Coups extraordinaires. L bec · H aile · K patte.
+      seq : trois touches à la suite (gratuit) · duo : deux touches ensemble (un tiers de jauge). */
+  const COMBOS = [
+    { id: 'mitraille', seq: 'LLL', name: 'MITRAILLETTE', desc: 'Déluge de coups de bec, puis éjection' },
+    { id: 'ouragan', seq: 'LLK', name: 'OURAGAN', desc: 'Toupie dévastatrice qui projette en l’air' },
+    { id: 'fusee', seq: 'LLH', name: 'FUSÉE', desc: 'Décollage vertical en deux impacts' },
+    { id: 'meteore', seq: 'LKH', name: 'MÉTÉORE', desc: 'Bond au ciel, puis écrasement explosif' },
+    { id: 'belier', seq: 'KKL', name: 'BÉLIER', desc: 'Charge foudroyante, tête la première' },
+    { id: 'omelette', duo: 'LH', cost: 33, name: 'OMELETTE', desc: 'Trois œufs explosifs d’un coup' },
+    { id: 'nova', duo: 'LK', cost: 33, name: 'SUPERNOVA', desc: 'Repousse tout, même quand tu te fais frapper' }
+  ];
+
   // ── Tracé d'un combattant ──────────────────────────────────────
   const hipOf = (s, p) => [p.hx * s.leg, -s.leg * .97 * (1 - p.c)];
   /** Dessine un combattant posé en (0,0). st : temps, balancement, humeur… */
@@ -87,5 +99,5 @@
     c.restore();
     if (o.silhouette) { c.save(); c.globalCompositeOperation = 'source-atop'; c.fillStyle = o.silhouette; c.fillRect(0, 0, W, H); c.restore(); }
   }
-  window.CFFighters = { F, LADDER, EVOS, draw, portrait, evoFor: n => EVOS.reduce((a, e, i) => n >= e.need ? i : a, 0) };
+  window.CFFighters = { F, LADDER, EVOS, COMBOS, draw, portrait, evoFor: n => EVOS.reduce((a, e, i) => n >= e.need ? i : a, 0) };
 })();
