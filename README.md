@@ -28,7 +28,11 @@ Le premier rival, l'entraînement et La Street (1 vie) sont ouverts à tous. Les
 ## Commandes
 
 `◀ ▶` bouger / garde en reculant · `▲` sauter · `▼` s'accroupir · **BEC** (J) · **AILE** (K) · **PATTE** (L) · **ŒUF** (Espace).
-▲+bec uppercut · ▲+aile saut périlleux · ▼+aile projectile · ▼+patte pirouette · ▶+bec charge · ▼▶+bec œuf explosif.
+▲+bec uppercut · ▲+aile saut périlleux · ▼+aile projectile · ▼+patte pirouette · ▶+bec charge (de loin) · ▼▶+bec œuf explosif.
+
+**Enchaînements** (l'un après l'autre, sans se presser) : bec bec bec *Mitraillette* · bec bec patte *Ouragan* · bec bec aile *Fusée* · bec patte aile *Météore* · patte patte bec *Bélier*.
+**Coups doubles** (ensemble, un tiers de jauge) : bec+aile *Omelette* · bec+patte *Supernova*.
+Répéter le même enchaînement l'affaiblit. Le tutoriel (`js/tuto.js`) s'affiche avant le premier combat ; le carnet 📖 rappelle tous les coups.
 
 ## Code
 
