@@ -1,60 +1,49 @@
-/* Traductions des textes affichés hors du dictionnaire principal (app.js) :
-   modes de combat, noms, répliques, HUD du moteur, La Street.
-   Le texte français sert de clé ; un texte absent d'ici reste tel quel. */
+/* Traductions. Le texte français sert de clé ; un texte absent d'ici reste tel quel. */
 (() => {
   'use strict';
   const EN = {
     // Menu
-    'ENTRAÎNEMENT LIBRE':'FREE TRAINING', 'Affronte Kung Fu Man — choisis ton intensité':'Face Kung Fu Man — pick your intensity',
-    'COMBAT':'FIGHT', 'Campagne — 11 combattants, décors variés':'Campaign — 11 fighters, varied arenas',
-    'COMBAT DE COQ':'ROOSTER FIGHT', "Les vrais coqs s'affrontent — débloque-les":'Real roosters clash — unlock them all',
-    'LA STREET':'THE STREET', 'Ville sombre — avance, ramasse, survis':'Dark city — advance, loot, survive',
-    "Affronte d'autres joueurs en ligne":'Face other players online', 'BIENTÔT':'SOON',
-    'SÉLECTION':'SELECT', 'Moteur indisponible':'Engine unavailable', 'Duel en ligne : bientôt disponible !':'Online duel: coming soon!',
+    'ENTRAÎNEMENT LIBRE':'FREE TRAINING', 'Répète tes gestes, sans pression':'Practise your moves, no pressure',
+    'COMBAT':'FIGHT', '7 rivaux, 7 arènes — et ton coq évolue':'7 rivals, 7 arenas — and your rooster evolves',
+    'LA STREET':'THE STREET', 'La faune de la nuit t’attend — avance, ramasse, survis':'The night critters await — advance, loot, survive',
+    "Affronte d'autres joueurs en ligne":'Face other players online', 'Duel en ligne : bientôt disponible !':'Online duel: coming soon!',
     // Sélection
-    "Choisis l'intensité, puis ton adversaire.":'Pick the intensity, then your opponent.',
-    'Affronte Kung Fu Man et règle l’intensité.':'Face Kung Fu Man and set the intensity.',
-    'Les coqs s’affrontent. L’IA prend un combattant au hasard.':'Roosters clash. The AI picks a random fighter.',
-    'FACILE':'EASY', 'MOYEN':'MEDIUM', 'DUR':'HARD',
-    'Adversaire prudent':'Careful opponent', 'Combat équilibré':'Balanced fight', 'Aucun répit':'No mercy',
-    'Réservé aux holders $FRANC':'$FRANC holders only', 'tous les combattants accessibles sont débloqués':'every available fighter is unlocked',
+    'SÉLECTION':'SELECT', 'L’ÉCHELLE DES RIVAUX':'THE RIVAL LADDER', 'Pas de chrono, vie qui se régénère : répète tes gestes.':'No timer, regenerating health: practise your moves.',
+    'Sept rivaux à vaincre, dans l’ordre. Ton coq évolue en chemin.':'Seven rivals to beat, in order. Your rooster evolves along the way.',
+    'FACILE':'EASY', 'MOYEN':'MEDIUM', 'DUR':'HARD', 'Adversaire prudent':'Careful opponent', 'Combat équilibré':'Balanced fight', 'Aucun répit':'No mercy',
+    'Réservé aux holders $FRANC':'$FRANC holders only', 'Bats d’abord le rival précédent':'Beat the previous rival first',
     // Combattants
-    'Le Spadassin':'The Swordsman', 'Le Givré':'The Frozen One', 'L’Ombre':'The Shadow', 'Le Brasier':'The Blaze',
-    'Le Marécageux':'The Swamp Thing', 'Le Nomade':'The Nomad', 'L’Orageux':'The Stormbringer', 'Le Rageux':'The Raging One',
-    'Le Ninja':'The Ninja', 'Le Grand Maître':'The Grand Master', 'Le Valet':'The Jack', 'La Reine':'The Queen', 'Le Roi':'The King',
-    'Le maître du dojo':'Master of the dojo', 'Rapide et imprévisible':'Fast and unpredictable', 'Encaisse et contre':'Absorbs and counters',
-    'Frappe sans prévenir':'Strikes without warning', 'Coups incendiaires':'Blazing strikes', 'Lent mais increvable':'Slow but unbreakable',
-    'Endurance du désert':'Desert endurance', 'Frappe comme la foudre':'Strikes like lightning', 'Souple et insaisissable':'Agile and elusive',
-    'Ombre des toits':'Rooftop shadow', 'Le boss ultime':'The ultimate boss', 'Ton champion':'Your champion',
-    'Lance son épée':'Throws a sword', 'Couronne tranchante':'Razor-sharp crown', 'Décret royal dévastateur':'Devastating royal decree',
+    'Le Coq':'The Rooster', 'Coq Valet':'Jack Rooster', 'Coq Capitaine':'Captain Rooster', 'Coq Royal':'Royal Rooster', 'Coq Phénix':'Phoenix Rooster',
+    'Coq Noir':'Black Rooster', 'Le rival de la basse-cour':'The barnyard rival', 'Gouttière':'Gutter', 'Le matou des toits':'The rooftop tomcat', 'Le molosse de la casse':'The junkyard hound',
+    'Le gardien du temple':'The temple guardian', 'Tonnerre':'Thunder', 'Le colosse de la savane':'The savanna colossus', 'Chef Cocotte':'Chef Casserole', "L'humain au tablier":'The human in the apron',
+    'Coquelin Ier':'Coquelin I', 'Sa Majesté le Coq Royal':'His Majesty the Royal Rooster', 'GORILLE GÉANT':'GIANT GORILLA', 'OURS GÉANT':'GIANT BEAR',
+    // Métamorphoses
+    'Cocorico fatal':'Fatal Cocorico', 'Lancer de cartes tranchantes':'Razor card throw', 'Boulet de canon et bordée royale':'Cannonball and royal broadside', 'Couronne boomerang et foudre royale':'Boomerang crown and royal lightning',
+    'Boule de feu et envol du phénix':'Fireball and phoenix flight', 'Nouvelle technique':'New technique', 'CONTINUER':'CONTINUE',
     // Répliques
-    'Tu vas plumer, gamin !':"You're getting plucked, kid!", 'On va voir ce que tu as dans le gésier.':"Let's see what you've got in the gizzard.",
-    'Prépare-toi à finir en cocotte.':'Get ready to end up in the pot.', 'Le poulailler tremble déjà.':'The coop is already shaking.',
-    'Retourne pondre.':'Go back to laying eggs.', 'Le poulailler a un nouveau maître.':'The coop has a new master.', 'C’était couru d’avance.':'Never in doubt.',
-    'Impossible… un coq m’a battu ?!':'Impossible… beaten by a rooster?!', 'Tu as gagné… pour cette fois.':'You win… this time.',
+    'Cette basse-cour est trop petite pour deux.':'This barnyard is too small for the two of us.', 'Retourne pondre, Francis.':'Go back to laying eggs, Francis.', 'Ma place… est à toi…':'My spot… is yours…',
+    'J’ai toujours aimé le poulet.':'I always loved chicken.', 'Miaou. Ronron. K.O.':'Meow. Purr. K.O.', 'Il me reste… huit vies !':'I still have… eight lives!',
+    'Grrr… personne n’entre dans ma casse.':'Grrr… nobody enters my junkyard.', 'Va chercher ! …ta dignité.':'Go fetch! …your dignity.', 'Kaï kaï kaï !':'Yelp yelp yelp!',
+    'Ouh ouh ! Le temple n’aime pas les plumes !':'Ooh ooh! The temple hates feathers!', 'Tu glisses comme une peau de banane.':'You slip like a banana peel.', 'Même mes bananes… sont vexées.':'Even my bananas… are upset.',
+    'Je n’oublie jamais un visage. Surtout écrasé.':'I never forget a face. Especially a flattened one.', 'J’ai marché sur quelque chose ?':'Did I step on something?', 'Battu… par un poids plume ?!':'Beaten… by a featherweight?!',
+    'Ce soir, coq au vin !':'Tonight: coq au vin!', 'Service ! Un coq bien cuit !':'Order up! One rooster, well done!', 'Je me mets… aux légumes.':'I’m switching… to vegetables.',
+    'À genoux, volaille !':'On your knees, poultry!', 'La couronne reste sur ma tête.':'The crown stays on my head.', 'Le roi est mort… vive le Roi !':'The king is dead… long live the King!',
     // Boutons et messages
-    'BEC':'PECK', 'POING':'PUNCH', 'AILE':'WING', 'PATTE':'KICK', 'ŒUF':'EGG',
-    'Clavier : ◀▶ déplacer · ▲ saut · ▼ garde/bas · J bec · L patte · K aile · Espace œuf (jauge pleine, ou →↓ + œuf)':'Keyboard: ◀▶ move · ▲ jump · ▼ guard/low · J peck · L kick · K wing · Space egg (full meter, or →↓ + egg)',
-    'REJOUER':'REPLAY', 'CHOISIR UN ADVERSAIRE':'CHOOSE AN OPPONENT', 'DÉBLOQUÉ :':'UNLOCKED:',
-    'ABANDON DU COMBAT ?':'FORFEIT THE FIGHT?', 'Quitter maintenant compte comme une défaite.':'Leaving now counts as a defeat.',
-    'OUI, J’ABANDONNE':'YES, FORFEIT', 'CONTINUER LE COMBAT':'KEEP FIGHTING', 'Tu as abandonné le combat.':'You forfeited the fight.',
-    'TOURNE TON ÉCRAN':'ROTATE YOUR SCREEN',
-    'Le combat est bien plus lisible en <b>mode paysage</b> : décor plus large et commandes sur les côtés.':'Fights are much easier to read in <b>landscape mode</b>: wider arena and controls on the sides.',
+    'BEC':'PECK', 'AILE':'WING', 'PATTE':'KICK', 'ŒUF':'EGG', 'Clavier : ◀▶ déplacer · ▲ saut · ▼ bas · J bec · K aile · L patte · Espace œuf (jauge pleine)':'Keyboard: ◀▶ move · ▲ jump · ▼ low · J peck · K wing · L kick · Space egg (full meter)',
+    'REJOUER':'REPLAY', 'REVANCHE':'REMATCH', 'CHOISIR UN ADVERSAIRE':'CHOOSE AN OPPONENT', 'RIVAL SUIVANT':'NEXT RIVAL', 'DÉBLOQUER LA SUITE':'UNLOCK THE REST',
+    'ABANDON DU COMBAT ?':'FORFEIT THE FIGHT?', 'Quitter maintenant compte comme une défaite.':'Leaving now counts as a defeat.', 'OUI, J’ABANDONNE':'YES, FORFEIT', 'CONTINUER LE COMBAT':'KEEP FIGHTING', 'Tu as abandonné le combat.':'You forfeited the fight.',
+    'TOURNE TON ÉCRAN':'ROTATE YOUR SCREEN', 'Le combat est bien plus lisible en <b>mode paysage</b> : décor plus large et commandes sur les côtés.':'Fights are much easier to read in <b>landscape mode</b>: wider arena and controls on the sides.',
     "C'EST FAIT, JE COMBATS":"DONE, LET'S FIGHT", 'CONTINUER EN PORTRAIT':'STAY IN PORTRAIT',
     // La Street
-    '🌃 Bienvenue dans La Street. Ramasse ce qui tombe.':'🌃 Welcome to The Street. Grab whatever drops.',
-    'NOUVEAU RECORD !':'NEW RECORD!', 'FIN DE PARCOURS':'END OF THE ROAD', 'RETOURNER DANS LA RUE':'BACK TO THE STREET',
-    'PISTOLET':'PISTOL', 'ÉPÉE':'SWORD', 'ŒUFS':'EGGS', 'ÉCLAIR':'LIGHTNING', 'TEMPÊTE':'STORM', 'ÉCLAIR !':'LIGHTNING!', 'TEMPÊTE !':'STORM!',
-    'NINJA GÉANT':'GIANT NINJA', 'REINE GÉANTE':'GIANT QUEEN', 'ARME ÉPUISÉE':'OUT OF AMMO',
-    'Nuit claire':'Clear night', 'Nuages et lune':'Clouds and moon', 'Pluie battante':'Pouring rain', 'Orage':'Thunderstorm',
-    'ÉLIMINÉS':'DOWN', 'MAINTENIR ŒUF':'HOLD EGG', 'touche ŒUF':'EGG button', 'aucune arme — ramasse ce qui tombe':'no weapon — grab what drops',
-    // Moteur
-    'COMBAT !':'FIGHT!', 'TEMPS !':'TIME!', 'K.O. !':'K.O.!', '⚡ SUPER PRÊT !':'⚡ SUPER READY!',
-    'COUP DE PIED SAUTÉ !':'JUMP KICK!', 'UPPERCUT DU COQ !':'ROOSTER UPPERCUT!', 'PIROUETTE !':'PIROUETTE!', 'SAUT PÉRILLEUX !':'SOMERSAULT!',
-    'CHARGE DU COQ !':'ROOSTER CHARGE!', 'COQ ASCENDANT !':'RISING ROOSTER!', 'RETOURNÉ !':'BACKFLIP!', 'COCORICO FATAL !':'FATAL COCORICO!'
+    '🌃 Avance pour réveiller la faune. Ramasse ce qui tombe.':'🌃 Advance to wake the critters. Grab whatever drops.', 'NOUVEAU RECORD !':'NEW RECORD!', 'FIN DE PARCOURS':'END OF THE ROAD', 'RETOURNER DANS LA RUE':'BACK TO THE STREET',
+    'PISTOLET':'PISTOL', 'ÉPÉE':'SWORD', 'ŒUFS':'EGGS', 'ÉCLAIR':'LIGHTNING', 'TEMPÊTE':'STORM', 'MAÏS':'CORN', 'ÉCLAIR !':'LIGHTNING!', 'TEMPÊTE !':'STORM!', 'AÏE !':'OUCH!', 'DEBOUT !':'GET UP!', 'AVANCE ▶▶':'GO ▶▶',
+    'Nuit claire':'Clear night', 'Nuages et lune':'Clouds and moon', 'Pluie battante':'Pouring rain', 'Orage':'Thunderstorm', 'ÉLIMINÉS':'DOWN', 'MAINTENIR ŒUF':'HOLD EGG', 'touche ŒUF':'EGG button',
+    // Combat
+    'COMBAT !':'FIGHT!', 'TEMPS !':'TIME!', 'K.O. !':'K.O.!', 'COUPS':'HITS', '⚡ SUPER PRÊT !':'⚡ SUPER READY!', 'UPPERCUT !':'UPPERCUT!', 'SAUT PÉRILLEUX !':'SOMERSAULT!', 'PIROUETTE !':'PIROUETTE!', 'CHARGE !':'CHARGE!', 'COUP PLONGEANT !':'DIVE KICK!', 'ŒUF EXPLOSIF !':'EGG BOMB!',
+    'RAFALE DE PLUMES !':'FEATHER BURST!', 'CARTES TRANCHANTES !':'RAZOR CARDS!', 'BOULET DE CANON !':'CANNONBALL!', 'COURONNE BOOMERANG !':'BOOMERANG CROWN!', 'BOULE DE FEU !':'FIREBALL!', 'BOULE DE POILS !':'HAIRBALL!', 'OUAF !':'WOOF!', 'BANANE BOOMERANG !':'BOOMERANG BANANA!', 'JET D’EAU !':'WATER JET!', 'COUTEAU VOLANT !':'FLYING KNIFE!', 'ORBE ROYAL !':'ROYAL ORB!',
+    'COCORICO FATAL !':'FATAL COCORICO!', 'MAIN GAGNANTE !':'WINNING HAND!', 'BORDÉE ROYALE !':'ROYAL BROADSIDE!', 'DÉCRET ROYAL !':'ROYAL DECREE!', 'ENVOL DU PHÉNIX !':'PHOENIX FLIGHT!', 'NEUF VIES !':'NINE LIVES!', 'LA MEUTE !':'THE PACK!', 'TORNADE SIMIESQUE !':'MONKEY TORNADO!', 'SÉISME !':'EARTHQUAKE!', 'FLAMBÉE !':'FLAMBÉ!',
+    '▲ + BEC':'▲ + PECK', '▲ + AILE':'▲ + WING', '▼ + PATTE':'▼ + KICK', '▼ + AILE':'▼ + WING', '▶ + BEC':'▶ + PECK', '▼ ▶ + BEC':'▼ ▶ + PECK', 'Uppercut':'Uppercut', 'Saut périlleux':'Somersault', 'Pirouette':'Pirouette', 'Projectile':'Projectile', 'Charge':'Charge', 'Œuf explosif':'Egg bomb'
   };
   /** Traduit un texte français dans la langue affichée. */
   window.CFText = s => document.documentElement.lang === 'en' && Object.hasOwn(EN, s) ? EN[s] : s;
-  /** Choisit entre deux textes (pour les phrases avec des nombres). */
-  window.CFPick = (fr, en) => document.documentElement.lang === 'en' ? en : fr;
 })();
