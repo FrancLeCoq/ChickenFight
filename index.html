@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#0d0520">
-  <meta name="description" content="ChickenFight — le jeu de combat tactique de Francis Le Coq dans Telegram.">
+  <meta name="description" content="ChickenFight — le jeu de combat animalier de Francis Le Coq dans Telegram.">
   <title>Francis Le Coq — ChickenFight</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png">
@@ -29,37 +29,27 @@
     </header>
 
     <section class="screen active" id="screen-menu" data-screen="menu">
-      <div class="brand-block">
-        <img src="assets/francis-default.webp" class="brand-rooster" alt="Francis Le Coq">
-        <div class="brand-copy">
-          <p class="eyebrow">FRANCIS LE COQ</p>
-          <h1>CHICKEN<br>FIGHT</h1>
-          <p class="tagline" data-i18n="tagline">Entraîne ton coq. Défie le poulailler. Deviens champion.</p>
-        </div>
+      <div class="hero">
+        <canvas id="heroCanvas" width="960" height="640" aria-label="Francis Le Coq face à son prochain rival"></canvas>
+        <div class="hero-title"><p class="eyebrow">FRANCIS LE COQ</p><h1>CHICKENFIGHT</h1><p class="tagline" data-i18n="tagline"></p></div>
       </div>
 
       <div class="card menu-card">
         <button class="menu-btn free" type="button" id="freeTrainingBtn">
           <span class="menu-ico">🥊</span>
-          <span class="menu-text"><b data-l>ENTRAÎNEMENT LIBRE</b><small data-l>Affronte Kung Fu Man — choisis ton intensité</small></span>
+          <span class="menu-text"><b data-l>ENTRAÎNEMENT LIBRE</b><small data-l>Répète tes gestes, sans pression</small></span>
           <span class="access-lock open-lock"></span>
         </button>
 
-        <button class="menu-btn free" type="button" id="realtimeBtn">
+        <button class="menu-btn fight" type="button" id="realtimeBtn">
           <span class="menu-ico">🏆</span>
-          <span class="menu-text"><b data-l>COMBAT</b><small data-l>Campagne — 11 combattants, décors variés</small></span>
-          <span class="access-lock open-lock"></span>
-        </button>
-
-        <button class="menu-btn free" type="button" id="roosterFightBtn">
-          <span class="menu-ico">🐓</span>
-          <span class="menu-text"><b data-l>COMBAT DE COQ</b><small data-l>Les vrais coqs s'affrontent — débloque-les</small></span>
+          <span class="menu-text"><b data-l>COMBAT</b><small data-l>7 rivaux, 7 arènes — et ton coq évolue</small></span>
           <span class="access-lock open-lock"></span>
         </button>
 
         <button class="menu-btn street-mode" type="button" id="streetBtn">
           <span class="menu-ico">🌃</span>
-          <span class="menu-text"><b data-l>LA STREET</b><small id="streetSub">Ville sombre — avance, ramasse, survis</small></span>
+          <span class="menu-text"><b data-l>LA STREET</b><small id="streetSub">La faune de la nuit t’attend — avance, ramasse, survis</small></span>
           <span class="access-lock open-lock"></span>
         </button>
 
@@ -71,7 +61,7 @@
 
         <button class="menu-btn secondary" type="button" id="profileBtn">
           <span class="menu-ico">📊</span>
-          <span class="menu-text"><b data-i18n="profile">MON COQ</b><small data-i18n="profileSub">Progression, trophées et statistiques</small></span>
+          <span class="menu-text"><b data-i18n="profile">MON COQ</b><small data-i18n="profileSub">Évolutions, trophées et statistiques</small></span>
           <span class="chevron">›</span>
         </button>
 
@@ -90,50 +80,6 @@
       </div>
     </section>
 
-    <section class="screen" id="screen-campaign" data-screen="campaign">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="holderMode">MODE HOLDER</p>
-        <h2 data-i18n="campaign">CAMPAGNE ROYALE</h2>
-        <p data-i18n="campaignIntro">Bats la cour royale et récupère ses combattants.</p>
-      </div>
-      <div class="campaign-map" id="campaignMap"></div>
-    </section>
-
-    <section class="screen" id="screen-arena" data-screen="arena">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="holderMode">MODE HOLDER</p>
-        <h2 data-i18n="arena">ARÈNE CLASSÉE</h2>
-        <p data-i18n="arenaIntro">Choisis ton combattant et affronte une IA qui devient plus forte avec ton rang.</p>
-      </div>
-      <div class="rank-card card">
-        <div><span data-i18n="rating">COTE</span><strong id="ratingValue">1000</strong></div>
-        <div><span data-i18n="league">LIGUE</span><strong id="leagueValue">Bronze</strong></div>
-        <div><span data-i18n="streak">SÉRIE</span><strong id="streakValue">0</strong></div>
-      </div>
-      <div class="roster-grid" id="arenaRoster"></div>
-      <button class="primary-action" id="arenaFightBtn" type="button" disabled data-i18n="enterArena">ENTRER DANS L’ARÈNE</button>
-    </section>
-
-    <section class="screen" id="screen-duel" data-screen="duel">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="holderMode">MODE HOLDER</p>
-        <h2 data-i18n="duel">DUEL LOCAL</h2>
-        <p data-i18n="duelIntro">Chaque joueur choisit son coq puis ses actions en secret.</p>
-      </div>
-      <div class="duel-pickers">
-        <div class="card picker-card">
-          <h3><span data-i18n="player">JOUEUR</span> 1</h3>
-          <div class="mini-roster" id="duelRoster1"></div>
-        </div>
-        <div class="versus-badge">VS</div>
-        <div class="card picker-card">
-          <h3><span data-i18n="player">JOUEUR</span> 2</h3>
-          <div class="mini-roster" id="duelRoster2"></div>
-        </div>
-      </div>
-      <button class="primary-action" id="duelStartBtn" type="button" disabled data-i18n="startDuel">COMMENCER LE DUEL</button>
-    </section>
-
     <section class="screen" id="screen-profile" data-screen="profile">
       <div class="profile-hero card">
         <img src="assets/francis-default.webp" alt="Francis Le Coq">
@@ -147,8 +93,12 @@
       <div class="stat-grid">
         <div class="metric-card"><span data-i18n="wins">VICTOIRES</span><b id="statWins">0</b></div>
         <div class="metric-card"><span data-i18n="losses">DÉFAITES</span><b id="statLosses">0</b></div>
-        <div class="metric-card"><span data-i18n="rating">COTE</span><b id="statRating">1000</b></div>
+        <div class="metric-card"><span data-i18n="beaten">RIVAUX VAINCUS</span><b id="statLadder">0/7</b></div>
         <div class="metric-card"><span data-i18n="feathers">PLUMES</span><b id="statFeathers">0</b></div>
+      </div>
+      <div class="card achievements-card">
+        <h3 data-i18n="evolutions">MÉTAMORPHOSES</h3>
+        <div class="evo-strip" id="profileEvos"></div>
       </div>
       <div class="card achievements-card">
         <h3 data-i18n="achievements">TROPHÉES</h3>
@@ -170,8 +120,9 @@
         <button class="diff-btn active" type="button" data-diff="medium"><b data-l>MOYEN</b><small data-l>Combat équilibré</small></button>
         <button class="diff-btn" type="button" data-diff="hard"><b data-l>DUR</b><small data-l>Aucun répit</small></button>
       </div>
-      <div class="xp-banner card" id="xpBanner"></div>
-      <div class="roster-grid" id="fightRoster"></div>
+      <div class="rivals" id="fightRoster"></div>
+      <h3 class="sub-title" data-i18n="evolutions">MÉTAMORPHOSES</h3>
+      <div class="evo-strip" id="selectEvos"></div>
     </section>
 
     <section class="screen realtime-screen" id="screen-realtime" data-screen="realtime">
@@ -187,72 +138,16 @@
           <button class="rt-dir rt-down" data-dir="down" aria-label="Accroupir">▼</button>
           <button class="rt-dir rt-right" data-dir="right" aria-label="Droite">▶</button>
         </div>
-        <!-- Disposition calquée sur l'anatomie du coq : bec et aile en haut,
-             patte en bas. L'œuf (coup fatal) reste grisé tant que la jauge
-             de super n'est pas pleine. -->
+        <!-- Bec et aile en haut, patte en bas ; l’œuf (coup fatal) reste grisé
+             tant que la jauge n’est pas pleine. -->
         <div class="rt-buttons" id="rtButtons">
-          <button class="rt-atk rt-peck" data-btn="light">🥊<b id="btnLightLabel">BEC</b></button>
+          <button class="rt-atk rt-peck" data-btn="light">🥊<b data-l>BEC</b></button>
           <button class="rt-atk rt-wing" data-btn="heavy">🪽<b data-l>AILE</b></button>
           <button class="rt-atk rt-kick" data-btn="kick">🦵<b data-l>PATTE</b></button>
           <button class="rt-atk rt-egg" id="eggBtn" data-btn="super" disabled>🥚<b>ŒUF</b></button>
         </div>
       </div>
-      <p class="rt-hint" data-l>Clavier : ◀▶ déplacer · ▲ saut · ▼ garde/bas · J bec · L patte · K aile · Espace œuf (jauge pleine, ou →↓ + œuf)</p>
-    </section>
-
-    <section class="screen battle-screen" id="screen-battle" data-screen="battle">
-      <div class="battle-header">
-        <span class="mode-badge" id="battleModeBadge">ENTRAÎNEMENT</span>
-        <span class="round-badge"><span data-i18n="round">TOUR</span> <b id="roundValue">1</b>/15</span>
-      </div>
-
-      <div class="arena-stage" id="arenaStage">
-        <div class="stage-lights"></div>
-        <div class="crowd crowd-far">🐔 🐥 🐔 🐥 🐔 🐥 🐔 🐥 🐔</div>
-        <div class="crowd crowd-back">🐓 🐔 🐥 🐔 🐓 🐔 🐥 🐔</div>
-        <div class="fighter-side player-side" id="playerSide">
-          <div class="fighter-name"><span id="playerName">Francis</span><small id="playerPassive"></small></div>
-          <div class="bar health"><i class="ghost" id="playerHpGhost"></i><span id="playerHpFill"></span><b id="playerHpText">100/100</b></div>
-          <div class="bar energy"><span id="playerEnergyFill"></span><b id="playerEnergyText">0⚡</b></div>
-          <div class="bar special"><span id="playerSpecialFill"></span><b id="playerSpecialText">0%</b></div>
-          <div class="fighter-wrap">
-            <div class="sprite-shadow"></div>
-            <div class="sprite"><div class="rig" id="playerRig">
-              <img class="rig-layer rig-tail" id="playerTail" alt="" aria-hidden="true">
-              <img class="rig-layer rig-body" id="playerImg" src="assets/francis-default.webp" alt="Combattant du joueur">
-              <img class="rig-layer rig-head" id="playerHead" alt="" aria-hidden="true">
-            </div></div>
-            <span class="effect-bubble" id="playerEffect"></span>
-          </div>
-        </div>
-
-        <div class="arena-center">
-          <span class="vs-mark">VS</span>
-          <div class="battle-log" id="battleLog" aria-live="polite"></div>
-        </div>
-
-        <div class="fighter-side enemy-side" id="enemySide">
-          <div class="fighter-name"><span id="enemyName">Valet</span><small id="enemyPassive"></small></div>
-          <div class="bar health"><i class="ghost" id="enemyHpGhost"></i><span id="enemyHpFill"></span><b id="enemyHpText">92/92</b></div>
-          <div class="bar energy"><span id="enemyEnergyFill"></span><b id="enemyEnergyText">0⚡</b></div>
-          <div class="bar special"><span id="enemySpecialFill"></span><b id="enemySpecialText">0%</b></div>
-          <div class="fighter-wrap">
-            <div class="sprite-shadow"></div>
-            <div class="sprite"><div class="rig" id="enemyRig">
-              <img class="rig-layer rig-tail" id="enemyTail" alt="" aria-hidden="true">
-              <img class="rig-layer rig-body" id="enemyImg" src="assets/valet.webp" alt="Combattant adverse">
-              <img class="rig-layer rig-head" id="enemyHead" alt="" aria-hidden="true">
-            </div></div>
-            <span class="effect-bubble" id="enemyEffect"></span>
-          </div>
-        </div>
-        <div class="arena-floor"></div>
-        <div class="battle-announce" id="battleAnnounce"></div>
-      </div>
-
-      <div class="turn-prompt" id="turnPrompt" data-i18n="chooseAction">CHOISIS TON ACTION</div>
-      <div class="action-grid" id="actionGrid"></div>
-      <button class="quit-link" id="quitBattleBtn" type="button" data-i18n="quitFight">Abandonner le combat</button>
+      <p class="rt-hint" data-l>Clavier : ◀▶ déplacer · ▲ saut · ▼ bas · J bec · K aile · L patte · Espace œuf (jauge pleine)</p>
     </section>
   </main>
 
@@ -260,13 +155,9 @@
     <div class="modal" id="modalContent" role="dialog" aria-modal="true"></div>
   </div>
 
-  <div class="overlay pass-overlay" id="passOverlay" aria-hidden="true">
-    <div class="modal pass-card">
-      <div class="pass-icon">🙈</div>
-      <h2 id="passTitle">Passe le téléphone</h2>
-      <p id="passText">Joueur 2, ne regarde pas le choix du Joueur 1.</p>
-      <button class="primary-action" id="passReadyBtn" type="button">JE SUIS PRÊT</button>
-    </div>
+  <div class="overlay evo-overlay" id="evoOverlay" aria-hidden="true">
+    <canvas id="evoCanvas" width="960" height="720"></canvas>
+    <div class="evo-copy"><h2 id="evoTitle"></h2><p id="evoText"></p><button class="modal-btn green hidden" id="evoOk" type="button" data-l>CONTINUER</button></div>
   </div>
 
   <div class="overlay rotate-overlay" id="rotateOverlay" aria-hidden="true">
@@ -285,12 +176,17 @@
   <div class="confetti" id="confetti"></div>
 
   <script src="js/lang.js" defer></script>
-  <script src="js/command-system.js" defer></script>
-  <script src="js/mugen-loader.js" defer></script>
-  <script src="js/cns-interpreter.js" defer></script>
-  <script src="js/street-mode.js" defer></script>
-  <script src="js/fighter-engine.js" defer></script>
-  <script src="js/netcode.js" defer></script>
+  <script src="js/art/rig.js" defer></script>
+  <script src="js/art/beasts.js" defer></script>
+  <script src="js/art/bird.js" defer></script>
+  <script src="js/art/anim.js" defer></script>
+  <script src="js/art/stages.js" defer></script>
+  <script src="js/art/city.js" defer></script>
+  <script src="js/fighters.js" defer></script>
+  <script src="js/fx.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/street.js" defer></script>
+  <script src="js/engine.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

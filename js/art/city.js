@@ -42,14 +42,17 @@
   function tile(c, L, off) { let x = -(((off % L.W) + L.W) % L.W); for (; x < VW; x += L.W) c.drawImage(L.cv, x, 0, L.W + .6, H); }
 
   function draw(c, C, cam, t) {
+    if (cam.lite) { const b = C.bg ||= document.createElement('canvas'), r = Math.min(1, C.res); if (b.width !== Math.round(VW * r)) { b.width = Math.round(VW * r); b.height = Math.round(H * r); C.n = 0; } if ((C.n = (C.n || 0) + 1) % 3 === 1) { const o = b.getContext('2d'); o.setTransform(r, 0, 0, r, 0, 0); sky(o, C, cam, t); } c.drawImage(b, 0, 0, VW, H); } else sky(c, C, cam, t);
+    const o = cam.x - VW / 2, layer = (L, p) => { const k = cam.z; c.save(); c.translate(VW / 2, G); c.scale(k, k); c.translate(-VW / 2, -G); tile(c, L, o * p); c.restore(); };
+    layer(C.mid, .45); layer(C.near, 1); c.save(); c.globalCompositeOperation = 'lighter'; layer(C.cone, 1); c.restore();
+  }
+  function sky(c, C, cam, t) {
     const o = cam.x - VW / 2, m = cam.mood || {}, z = cam.z;
     c.fillStyle = lin(c, 0, 0, 0, G, '#060722', '#4a2f86', '#1a1c56'); c.fillRect(0, 0, VW, H);
     if (m.moon !== false) { glow(c, 500, 66, 130, 'rgba(200,215,255,.7)'); ell(c, 500, 66, 32, 32); c.fillStyle = '#f2f5ff'; c.fill(); c.fillStyle = 'rgba(150,165,215,.4)'; for (const q of [[490, 58, 7], [512, 72, 9], [498, 82, 5]]) { c.beginPath(); c.arc(...q, 0, TAU); c.fill(); } c.fillStyle = '#fff'; for (let i = 0; i < 40; i++) { c.globalAlpha = .3 + Math.abs(Math.sin(t + i)) * .5; c.fillRect((i * 83) % VW, (i * 47) % 130, 1.4, 1.4); } c.globalAlpha = 1; }
     if (m.weather !== 'clear') { c.save(); c.translate(-((t * 7) % VW), 0); clouds(c, VW, 5, 5, 40, 110, m.moon === false ? '#141437' : '#6a62b0', .55); c.translate(VW, 0); clouds(c, VW, 5, 5, 40, 110, m.moon === false ? '#141437' : '#6a62b0', .55); c.restore(); }
     const layer = (L, p) => { const k = 1 + (z - 1) * (.35 + p * .65); c.save(); c.translate(VW / 2, G); c.scale(k, k); c.translate(-VW / 2, -G); tile(c, L, o * p); c.restore(); };
-    layer(C.far, .16); layer(C.mid, .45);
-    c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(120,60,200,.05)'; c.fillRect(0, 170, VW, 130); c.restore();
-    layer(C.near, 1); c.save(); c.globalCompositeOperation = 'lighter'; layer(C.cone, 1); c.restore();
+    layer(C.far, .16);
   }
   /** Pluie et foudre, par-dessus la scène. */
   function weather(c, C, m, t) {

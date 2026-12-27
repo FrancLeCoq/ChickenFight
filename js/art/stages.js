@@ -82,8 +82,12 @@
         [.55, (c, W) => { for (const x of [40, 700]) totem(c, x, 292); for (const [x, w] of [[205, 26], [530, 34], [610, 22]]) { c.beginPath(); c.moveTo(x - w * .8, 292); c.quadraticCurveTo(x - w * .3, 180, x - w * .45, -10); c.lineTo(x + w * .45, -10); c.quadraticCurveTo(x + w * .3, 180, x + w, 292); c.closePath(); pen(c, lin(c, x - w, 0, x + w, 0, '#7a6248', '#2f2a26', '#54483a'), 2.8); for (let y = 20; y < 280; y += 24) { c.beginPath(); c.arc(x, y, w * .4, .2, 1.6); c.strokeStyle = 'rgba(20,14,10,.35)'; c.lineWidth = 1.6; c.stroke(); } } leaves(c, W, 0, 11, 40, '#1f6b4a', '#0f4436', 1); for (let i = 0; i < 9; i++) { const x = i * 100 + 30; c.beginPath(); c.moveTo(x, -5); c.quadraticCurveTo(x + 45, 90 + (i % 3) * 30, x + 100, -5); c.strokeStyle = INK; c.lineWidth = 6; c.stroke(); c.strokeStyle = '#3f8a4f'; c.lineWidth = 3.4; c.stroke(); } }],
         [1, (c, W) => { floor(c, W, 270, '#8d9a78', '#2f4238', { step: 86, line: 'rgba(14,36,28,.55)' }); speck(c, W, 272, 356, 260, 9, ['#5f8a52', '#a9b88f', '#3c6b45']); for (let i = 0; i < 24; i++) { const x = i * 43 + 10; grass(c, x, 276, 16, '#4fa352', '#1f5f3f'); } for (const x of [150, 820]) { rect(c, x, 212, 44, 62, lin(c, x, 0, x + 44, 0, '#a7b296', '#4d5f50'), 2.8); rect(c, x - 6, 204, 56, 12, '#8f9c82', 2.6); c.strokeStyle = 'rgba(20,40,30,.5)'; c.lineWidth = 2; c.strokeRect(x + 10, 226, 24, 24); c.beginPath(); c.arc(x + 22, 238, 6, 0, TAU); c.stroke(); } }]
       ],
+      // Cascades encaissées dans la falaise, derrière les arbres
+      mid(c, t, par) {
+        for (const [x, w] of [[128, 40], [588, 32]]) { const X = x - par(.22); poly(c, [X - 62, 270, X - 50, 150, X - 30, 100, X - 6, 88, X + w + 8, 84, X + w + 34, 104, X + w + 48, 160, X + w + 60, 270]); c.fillStyle = lin(c, 0, 84, 0, 270, '#3f8a70', '#1b5446'); c.fill(); c.fillStyle = 'rgba(8,46,42,.4)'; poly(c, [X - 8, 98, X + w + 8, 96, X + w + 16, 268, X - 16, 268]); c.fill();
+          c.beginPath(); c.moveTo(X, 94); c.quadraticCurveTo(X + w / 2, 88, X + w, 94); c.quadraticCurveTo(X + w + 3, 180, X + w + 9, 266); c.lineTo(X - 9, 266); c.quadraticCurveTo(X - 3, 180, X, 94); c.fillStyle = lin(c, 0, 90, 0, 266, '#e9fff6', '#9fdcc9'); c.fill(); c.strokeStyle = 'rgba(80,160,150,.55)'; c.lineWidth = 2; c.lineCap = 'round'; for (let i = 0; i < 8; i++) { const y = 98 + ((t * 150 + i * 47) % 140), q = X + 4 + i * w / 8.6; c.beginPath(); c.moveTo(q, y); c.lineTo(q, y + 24); c.stroke(); } for (let i = 0; i < 5; i++) { ell(c, X - 12 + i * (w + 24) / 4, 264 + Math.sin(t * 4 + i) * 2, 13, 8); c.fillStyle = 'rgba(235,255,248,.75)'; c.fill(); } }
+      },
       live(c, t, par) {
-        for (const [x, w, p] of [[118, 34, .22], [560, 26, .22]]) { const X = x - par(p); c.fillStyle = lin(c, 0, 90, 0, 262, 'rgba(235,255,250,.85)', 'rgba(200,245,240,.35)'); c.fillRect(X, 96, w, 166); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2; for (let i = 0; i < 9; i++) { const y = 96 + ((t * 170 + i * 41) % 166); c.beginPath(); c.moveTo(X + 3 + i * w / 10, y); c.lineTo(X + 3 + i * w / 10, y + 20); c.stroke(); } glow(c, X + w / 2, 262, 44, 'rgba(230,255,250,.5)'); }
         c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 4; i++) { const x = 180 + i * 130 + Math.sin(t * .3 + i) * 16 - par(.3); c.fillStyle = `rgba(255,255,190,${.07 + Math.sin(t * .8 + i * 2) * .03})`; poly(c, [x, -5, x + 46, -5, x - 50, 300, x - 140, 300]); c.fill(); } c.restore(); flies(c, t, '#e8ff9a', 18);
       }
     },
@@ -160,16 +164,26 @@
   function draw(c, cam, t) {
     if (cur.street) { window.CFCity.draw(c, cur, cam, t); return; }
     const off = cam.x - VW / 2;                         // décalage du plan principal
-    for (const l of cur.layers) {
+    // Mode allégé : les plans lointains sont fondus en une image, rafraîchie une fois sur trois
+    let layers = cur.layers;
+    if (cam.lite) {
+      const b = cur.far ||= document.createElement('canvas'), f = cur.farN = (cur.farN || 0) + 1, r = Math.min(1, cur.res); if (b.width !== Math.round(VW * r)) { b.width = Math.round(VW * r); b.height = Math.round(H * r); cur.farN = 1; }
+      if (f % 3 === 1 || cur.farN === 1) { const o = b.getContext('2d'); o.setTransform(r, 0, 0, r, 0, 0); paint(o, layers.slice(0, -1), cam, t, off); }
+      c.drawImage(b, 0, 0, VW, H); layers = layers.slice(-1);
+    }
+    paint(c, layers, cam, t, off);
+  }
+  function paint(c, layers, cam, t, off) {
+    for (const l of layers) {
       const z = 1 + (cam.z - 1) * (.35 + l.p * .65);    // les plans lointains zooment moins
       c.save(); c.translate(VW / 2, G); c.scale(z, z); c.translate(-VW / 2, -G);
-      c.drawImage(l.cv, -off * l.p, 0, l.W, H); c.restore();
+      c.drawImage(l.cv, -off * l.p, 0, l.W, H); if (cur.S.mid && l === cur.layers[1]) cur.S.mid(c, t, p => off * p); c.restore();
       if (l.p === 1 || l === cur.layers[cur.layers.length - 1]) { c.save(); c.translate(VW / 2, G); c.scale(cam.z, cam.z); c.translate(-VW / 2, -G); cur.S.live(c, t, p => off * p); c.restore(); }
     }
   }
   /** Vignette d'un décor, pour les cartes et l'écran VS. */
   function thumb(cv, id) {
-    const S = STAGES[id]; if (!S) return; const c = cv.getContext('2d'), k = cv.height / H; c.save(); c.scale(k, k); const w = cv.width / k;
+    const S = STAGES[id]; if (!S) return; const c = cv.getContext('2d'), k = Math.max(cv.height / H, cv.width / VW), w = cv.width / k; c.save(); c.scale(k, k); c.translate(0, (cv.height / k - H) * .85);
     for (const [p, f] of S.layers) { const W = VW + (WORLD - VW) * p; c.save(); c.translate(-(W - w) / 2, 0); f(c, W); c.restore(); } c.restore();
   }
   window.CFStages = { STAGES, prepare, draw, thumb, G, H, VW, WORLD, glow, rng, car, tire, flameAt, clouds, smoke, rect, speck, eiffel };
