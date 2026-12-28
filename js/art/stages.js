@@ -186,5 +186,5 @@
     const S = STAGES[id]; if (!S) return; const c = cv.getContext('2d'), k = Math.max(cv.height / H, cv.width / VW), w = cv.width / k; c.save(); c.scale(k, k); c.translate(0, (cv.height / k - H) * .85);
     for (const [p, f] of S.layers) { const W = VW + (WORLD - VW) * p; c.save(); c.translate(-(W - w) / 2, 0); f(c, W); c.restore(); } c.restore();
   }
-  window.CFStages = { STAGES, prepare, draw, thumb, G, H, VW, WORLD, glow, rng, car, tire, flameAt, clouds, smoke, rect, speck, eiffel };
+  window.CFStages = { STAGES, kit: { sky, hills, floor, leaves, grass, flies, crowd, banner, heat }, prepare, draw, thumb, G, H, VW, WORLD, glow, rng, car, tire, flameAt, clouds, smoke, rect, speck, eiffel };
 })();
