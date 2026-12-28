@@ -9,11 +9,11 @@
     { text: 'Garde ton doigt sur <b>▶</b> pour t’approcher du Coq Noir.', show: () => ['.rt-right'], set: { away: 1, meter: 0 }, poll: () => ChickenArena.gap() < 125 },
     { text: 'Tape <b>BEC</b> : c’est ton coup le plus rapide. Touche-le deux fois !', show: () => [B.L], ok: (t, id) => t === 'hit' && id === 'light', n: 2 },
     { text: 'L’<b>AILE</b> est lente mais très puissante. Essaie !', show: () => [B.H], ok: (t, id) => t === 'hit' && id === 'heavy' },
-    { text: 'Le grand secret : <b>les enchaînements</b>. Tape <b>BEC</b>, <b>BEC</b>, puis <b>PATTE</b>. Pas besoin d’aller vite.', seq: 'LLK', ok: (t, id) => t === 'combo' && id === 'ouragan', praise: 'WAOUH ! L’OURAGAN !' },
+    { text: 'Le grand secret : <b>les enchaînements</b>. Tape trois fois <b>BEC</b>. Pas besoin d’aller vite.', seq: 'LLL', ok: (t, id) => t === 'combo' && id === 'mitraille', praise: 'WAOUH ! LA MITRAILLETTE !' },
     { text: 'Attention, il attaque ! Garde ton doigt sur <b>◀</b> pour te protéger.', show: () => ['.rt-left'], set: { attacks: 1 }, ok: t => t === 'guard', n: 2 },
     { text: 'Coup double : tape <b>BEC</b> et <b>PATTE</b> en même temps, ou pose le pouce <b>entre les deux</b>. Il coûte un tiers de jauge.', show: () => [B.L, B.K], set: { meter: 40 }, refill: 40, ok: (t, id) => t === 'attack' && id === 'nova', praise: 'SUPERNOVA !' },
     { text: 'Ta jauge est pleine, l’<b>ŒUF</b> clignote : c’est ton coup fatal. Vas-y !', show: () => ['#eggBtn'], set: { meter: 100 }, refill: 100, ok: (t, id) => t === 'attack' && id === 'super', wait: 2600, praise: 'COCORICO !' },
-    { text: 'Tu es prêt ! Tous mes coups secrets sont dans le carnet <b>📖</b>, à côté de la flèche retour. À toi de jouer !', btn: 'AU COMBAT !' }
+    { text: 'Tu es prêt ! Trois fois <b>AILE</b>, trois fois <b>PATTE</b>… mes autres coups secrets sont dans le carnet <b>📖</b>, à côté de la flèche retour. À toi de jouer !', btn: 'AU COMBAT !' }
   ];
   let on = false, i = 0, count = 0, busy = false, done = null, timer = 0, raf = 0, said = 0, form = 'francis';
 

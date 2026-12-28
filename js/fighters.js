@@ -40,9 +40,12 @@
     chat:     { art: 'chat', fam: 'beast', name: 'Gouttière', title: 'Le matou des toits', stage: 'toits', hp: 175, pow: 1, spd: 4.5, jump: 14.6, w: 21, fx: 'poil', col: '#7dff9a', moves: { light: { su: 4, re: 7 }, heavy: { su: 8, dmg: 12, slash: 1 }, charge: { dash: 13, hop: 5, slash: 1 }, shot: { proj: 'poils' } }, sup: 'griffes', cry: 'chat', scale: .98 },
     chien:    { art: 'chien', fam: 'dog', name: 'Brutus', title: 'Le molosse de la casse', stage: 'casse', hp: 215, pow: 1.12, spd: 3.5, jump: 12.4, w: 29, fx: 'poil', col: '#ffb03a', moves: { heavy: { dmg: 16, box: [10, -118, 98, 56], bite: 1 }, charge: { dash: 11.5, dmg: 18 }, shot: { proj: 'ouaf', su: 12 } }, sup: 'meute', cry: 'chien', scale: 1.02 },
     singe:    { art: 'singe', fam: 'ape', name: 'Banano', title: 'Le gardien du temple', stage: 'jungle', hp: 205, pow: 1.1, spd: 4.2, jump: 15, w: 24, fx: 'poil', col: '#ffe23a', moves: { light: { box: [10, -112, 88, 34] }, heavy: { box: [6, -120, 92, 100], dmg: 15 }, shot: { proj: 'banane' } }, sup: 'tornade', cry: 'singe', scale: 1.02 },
+    lapin:    { art: 'lapin', fam: 'beast', name: 'Jab', title: 'Le lapin boxeur de la foire', stage: 'foire', hp: 190, pow: 1.04, spd: 4.7, jump: 16, w: 21, fx: 'poil', col: '#ff8ac0', moves: { light: { su: 4, re: 7, dmg: 5.5 }, kick: { su: 7, box: [14, -116, 100, 46], dmg: 12 }, airKick: { dmg: 13 }, charge: { dash: 12, hop: 6 }, shot: { proj: 'carotte', count: 2 } }, sup: 'carottes', cry: 'lapin', scale: 1 },
+    croco:    { art: 'croco', fam: 'dog', name: 'Bayou', title: 'Le croco du marais', stage: 'bayou', hp: 235, pow: 1.13, spd: 3.1, jump: 11.8, w: 31, fx: 'ecaille', col: '#7dffb0', moves: { heavy: { dmg: 17, box: [12, -118, 118, 56], bite: 1 }, sweep: { box: [-60, -48, 170, 46], dmg: 14 }, charge: { dash: 10.5, dmg: 18 }, shot: { proj: 'dentier' } }, sup: 'maree', cry: 'croco', scale: 1.02 },
+    taureau:  { art: 'taureau', fam: 'dog', name: 'Matador', title: 'Le taureau de l’arène', stage: 'arene', hp: 262, pow: 1.2, spd: 3.3, jump: 11.4, w: 34, fx: 'poil', col: '#ff5a3a', moves: { heavy: { dmg: 18, box: [10, -134, 104, 70], lift: 6 }, charge: { dash: 13.5, su: 13, dmg: 20, box: [10, -128, 84, 96] }, kick: { dmg: 12 }, shot: { proj: 'onde', su: 15, re: 24 } }, sup: 'encierro', cry: 'taureau', scale: 1.04 },
     elephant: { art: 'elephant', fam: 'elephant', name: 'Tonnerre', title: 'Le colosse de la savane', stage: 'savane', hp: 260, pow: 1.16, spd: 2.35, jump: 10.6, w: 44, fx: 'terre', col: '#9fd0ff', armor: 1, moves: { light: { su: 9, re: 13, box: [26, -176, 122, 46], dmg: 9 }, low: { su: 10, re: 13, box: [26, -96, 112, 60], dmg: 9 }, heavy: { su: 17, re: 22, dmg: 20, box: [20, -170, 120, 150], kb: 10, quake: 1 }, kick: { su: 15, re: 20, dmg: 14, box: [10, -50, 84, 50], lvl: 'l', wave: 1, trip: 1, lift: 5, quake: 1 }, up: { su: 10, hop: 0, box: [10, -230, 96, 190] }, charge: { su: 18, dash: 8.6, dmg: 21, box: [16, -160, 92, 130], armor: 1 }, shot: { proj: 'eau', su: 16, re: 24 }, flip: { su: 16, hop: 7 }, sweep: { su: 14 } }, sup: 'seisme', cry: 'elephant', scale: 1 },
-    chef:     { art: 'chef', fam: 'human', name: 'Chef Cocotte', title: "L'humain au tablier", stage: 'cuisine', hp: 240, pow: 1.28, spd: 3.3, jump: 12.6, w: 29, fx: 'sauce', col: '#ff6a3a', moves: { light: { box: [14, -148, 78, 36] }, heavy: { su: 12, dmg: 18, box: [10, -160, 118, 80], bong: 1 }, kick: { box: [14, -134, 100, 48] }, shot: { proj: 'couteau', dmg: 11 }, charge: { box: [10, -140, 104, 90] } }, sup: 'flambee', cry: 'chef', scale: .97 },
-    majeste:  { art: 'majeste', fam: 'king', name: 'Coquelin Ier', title: 'Sa Majesté le Coq Royal', stage: 'trone', hp: 250, pow: 1.2, spd: 3.8, jump: 13.6, w: 25, fx: 'plumeO', col: '#ffe27a', moves: { light: { box: [14, -122, 96, 34], dmg: 8 }, heavy: { dmg: 18, box: [8, -140, 112, 90] }, shot: { proj: 'orbe', dmg: 12, count: 1 } }, sup: 'decret', cry: 'coq', scale: 1.14 },
+    chef:     { art: 'chef', fam: 'human', name: 'Chef Cocotte', title: "L'humain au tablier", stage: 'cuisine', hp: 268, pow: 1.42, spd: 3.3, jump: 12.6, w: 29, fx: 'sauce', col: '#ff6a3a', moves: { light: { box: [14, -148, 78, 36] }, heavy: { su: 12, dmg: 18, box: [10, -160, 118, 80], bong: 1 }, kick: { box: [14, -134, 100, 48] }, shot: { proj: 'couteau', dmg: 11 }, charge: { box: [10, -140, 104, 90] } }, sup: 'flambee', cry: 'chef', scale: .97 },
+    majeste:  { art: 'majeste', fam: 'king', name: 'Coquelin Ier', title: 'Sa Majesté le Coq Royal', stage: 'trone', hp: 268, pow: 1.29, spd: 3.8, jump: 13.6, w: 25, fx: 'plumeO', col: '#ffe27a', moves: { light: { box: [14, -122, 96, 34], dmg: 8 }, heavy: { dmg: 18, box: [8, -140, 112, 90] }, shot: { proj: 'orbe', dmg: 12, count: 1 } }, sup: 'decret', cry: 'coq', scale: 1.14 },
 
     // ── La faune de La Street ──
     rat:      { art: 'rat', fam: 'beast', name: 'Rat', hp: 30, pow: .7, spd: 3.6, jump: 13, w: 18, fx: 'poil', col: '#c9a0ff', moves: {}, sup: 'griffes', cry: 'rat', street: 1 },
@@ -54,24 +57,25 @@
   };
   for (const id in F) { const f = F[id]; f.id = id; f.scale = f.scale || 1; f.bird = !!window.CFBird.LOOKS[f.art]; f.spec = f.bird ? window.CFBird.SPEC : window.CFBeast.BEASTS[f.art].spec; f.moves = kit(f.moves); f.h = f.spec.height * f.scale; }
 
-  const LADDER = ['noir', 'chat', 'chien', 'singe', 'elephant', 'chef', 'majeste'];
+  const LADDER = ['noir', 'chat', 'lapin', 'chien', 'singe', 'croco', 'elephant', 'taureau', 'chef', 'majeste'];
   /** Grades du coq : `need` = nombre d'adversaires de l'échelle vaincus. */
   const EVOS = [
     { id: 'francis', need: 0, perk: 'Cocorico fatal' },
-    { id: 'valet', need: 2, perk: 'Lancer de cartes tranchantes' },
-    { id: 'capitaine', need: 4, perk: 'Boulet de canon et bordée royale' },
+    { id: 'valet', need: 4, perk: 'Lancer de cartes tranchantes' },
+    { id: 'capitaine', need: 5, perk: 'Boulet de canon et bordée royale' },
     { id: 'royal', need: 7, perk: 'Couronne boomerang et foudre royale' },
-    { id: 'phenix', need: 14, perk: 'Boule de feu et envol du phénix' }
+    { id: 'phenix', need: 8, perk: 'Boule de feu et envol du phénix' }
   ];
 
   /** Coups extraordinaires. L bec · H aile · K patte.
       seq : trois touches à la suite (gratuit) · duo : deux touches ensemble (un tiers de jauge). */
   const COMBOS = [
     { id: 'mitraille', seq: 'LLL', name: 'MITRAILLETTE', desc: 'Déluge de coups de bec, puis éjection' },
-    { id: 'ouragan', seq: 'LLK', name: 'OURAGAN', desc: 'Toupie dévastatrice qui projette en l’air' },
-    { id: 'fusee', seq: 'LLH', name: 'FUSÉE', desc: 'Décollage vertical en deux impacts' },
+    { id: 'fusee', seq: 'KKK', name: 'FUSÉE', desc: 'Décollage vertical en deux impacts' },
+    { id: 'ouragan', seq: 'HHH', name: 'OURAGAN', desc: 'Toupie dévastatrice qui projette en l’air' },
     { id: 'meteore', seq: 'LKH', name: 'MÉTÉORE', desc: 'Bond au ciel, puis écrasement explosif' },
     { id: 'belier', seq: 'KKL', name: 'BÉLIER', desc: 'Charge foudroyante, tête la première' },
+    { id: 'fantome', seq: 'KKH', name: 'COUP FANTÔME', desc: 'Disparaît, puis frappe de tous les côtés' },
     { id: 'omelette', duo: 'LH', cost: 33, name: 'OMELETTE', desc: 'Trois œufs explosifs d’un coup' },
     { id: 'nova', duo: 'LK', cost: 33, name: 'SUPERNOVA', desc: 'Repousse tout, même quand tu te fais frapper' }
   ];

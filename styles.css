@@ -54,7 +54,6 @@ h1{font-family:"Bangers",cursive;font-size:52px;letter-spacing:3px;line-height:.
 .menu-card{padding:14px}
 .menu-btn{width:100%;min-height:66px;border:0;border-radius:16px;margin-bottom:10px;display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;text-align:left;padding:11px 12px;cursor:pointer;position:relative;overflow:hidden;transition:transform .12s,filter .12s}
 .menu-btn:active,.rival:active,.evo:active{transform:scale(.975)}
-.menu-btn.free{background:linear-gradient(135deg,#16a34a,#166534);box-shadow:0 8px 22px rgba(22,163,74,.25)}
 .menu-btn.secondary{background:linear-gradient(135deg,#7c3aed,#4c1d95)}
 .menu-btn.wallet{background:linear-gradient(135deg,#0ea5e9,#0369a1)}
 .menu-btn.wallet.holder{background:linear-gradient(135deg,#16a34a,#166534)}
@@ -137,6 +136,13 @@ h1{font-family:"Bangers",cursive;font-size:52px;letter-spacing:3px;line-height:.
 .rt-topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .rt-stage{position:relative;width:100%;border-radius:16px;overflow:hidden;border:2px solid rgba(255,213,74,.25);box-shadow:var(--shadow);background:#1a0c30}
 #rtCanvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}
+/* La Street en 3D : la scène est dessous, le calque 2D ne porte que les textes */
+.street-load{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#140a30;color:var(--gold);font-family:"Bangers",cursive;font-size:22px;letter-spacing:1.5px}
+.street-load.hidden{display:none}
+.street-load span{font-size:46px;animation:rotateHint .9s ease-in-out infinite}
+.gl3d{position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:none}
+.rt-stage.on3d .gl3d{display:block}
+.rt-stage.on3d #rtCanvas{position:relative;z-index:1;background:transparent}
 .rt-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;user-select:none;-webkit-user-select:none}
 .rt-pad{position:relative;height:150px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:5px;
   grid-template-areas:". up ." "left mid right" ". down .";}
@@ -233,7 +239,8 @@ h1{font-family:"Bangers",cursive;font-size:52px;letter-spacing:3px;line-height:.
 .sub-title{font-family:"Bangers",cursive;font-weight:400;color:var(--gold);font-size:22px;letter-spacing:1.4px;text-align:center;margin:16px 0 8px}
 .rivals{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .rival{position:relative;padding:0;border:2.5px solid rgba(255,255,255,.18);border-radius:18px;overflow:hidden;background:#1a0c30;cursor:pointer;aspect-ratio:380/250;transition:transform .12s;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.rival.boss{grid-column:1/-1;aspect-ratio:760/250;border-color:#f5b93a}
+.rival.wide{grid-column:1/-1;aspect-ratio:760/250}
+.rival.boss{border-color:#f5b93a}
 .rival canvas{position:absolute;inset:0;width:100%;height:100%}
 .rival::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(13,5,32,.92));pointer-events:none}
 .rival-text{position:absolute;left:10px;right:8px;bottom:7px;z-index:2;text-align:left;display:flex;flex-direction:column}
@@ -267,7 +274,7 @@ h1{font-family:"Bangers",cursive;font-size:52px;letter-spacing:3px;line-height:.
   #screen-menu.active{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
   .app{width:min(100%,900px)!important}body.fighting .app{width:100%!important}
   .evo-copy{left:56%;right:24px;bottom:auto;top:50%;transform:translateY(-50%);padding:0}.evo-copy h2{font-size:clamp(34px,6.4vw,60px)}
-  .rivals{grid-template-columns:repeat(4,1fr)}.rival.boss{grid-column:span 2;aspect-ratio:auto}
+  .rivals{grid-template-columns:repeat(4,1fr)}.rival.wide{grid-column:span 2;aspect-ratio:770/250}
   .modal{padding:14px 20px;width:min(100%,520px)}.modal img.result-rooster{height:92px;width:110px}.modal h2{font-size:28px;margin:0}.modal-ico{font-size:34px}
   .modal-actions{grid-template-columns:1fr 1fr}.modal-btn{padding:10px}
   .rt-topline .mode-badge{display:none}

@@ -11,7 +11,7 @@
   function bloom(c, x, y, r, col, a = 1) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = clamp(a, 0, 1); c.drawImage(halo(col), x - r, y - r, r * 2, r * 2); c.restore(); }
 
   const add = o => { o.t = 0; L.push(o); if (L.length > MAX) L.splice(0, L.length - MAX); return o; };
-  const PAL = { plume: ['#c96a26', '#8f3f1a', '#14a58a', '#ffb46a'], plumeN: ['#474a6e', '#23243a', '#3b2a63'], plumeO: ['#fff6e2', '#e3b341', '#d9c7a8'], braise: ['#ff7a18', '#ffd34d', '#ff3d1f'], poil: ['#c9b8a4', '#8a7768', '#efe4d6'], terre: ['#b98a5a', '#7a5236', '#d9b27a'], sauce: ['#d8202f', '#ffcf3f', '#fff'] };
+  const PAL = { plume: ['#c96a26', '#8f3f1a', '#14a58a', '#ffb46a'], plumeN: ['#474a6e', '#23243a', '#3b2a63'], plumeO: ['#fff6e2', '#e3b341', '#d9c7a8'], braise: ['#ff7a18', '#ffd34d', '#ff3d1f'], poil: ['#c9b8a4', '#8a7768', '#efe4d6'], terre: ['#b98a5a', '#7a5236', '#d9b27a'], ecaille: ['#4f9a4a', '#2b5f38', '#e8e3a0'], sauce: ['#d8202f', '#ffcf3f', '#fff'] };
 
   function burst(kind, x, y, n, dir = 0, pw = 1) {
     const p = PAL[kind] || PAL.poil, pl = kind.startsWith('plume') || kind === 'braise';
@@ -40,6 +40,9 @@
     for (const o of L) { o.t++; if (o.vx !== undefined) { o.x += o.vx; o.y += o.vy; o.vy += o.g; o.vx *= o.dr; if (o.g < .2) o.vy *= o.dr; if (o.vr) o.r += o.vr; if (o.y > floor && o.g > 0 && o.k !== 'txt') { o.y = floor; o.vy *= -.25; o.vx *= .6; if (o.vr) o.vr *= .4; } if (o.k === 'plume') o.vx += Math.sin(o.t * .14 + o.s) * .12; } }
     L = L.filter(o => o.t < o.life);
   }
+  function label(c, o, x, y, a) { const s = o.s * (o.t < 6 ? 1.7 - o.t * .115 : 1); c.globalAlpha = Math.min(1, a * 2.6); c.font = `${s}px Bangers,Impact,sans-serif`; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = s * .24; c.strokeStyle = INK; c.strokeText(o.txt, x, y); c.fillStyle = o.col; c.fillText(o.txt, x, y); }
+  /** Seulement les textes, replacés par la caméra 3D. */
+  function drawText(c, project) { for (const o of L) if (o.k === 'txt') { const [x, y] = project(o.x, o.y); c.save(); label(c, o, x, y, 1 - o.t / o.life); c.restore(); } }
   function draw(c) {
     for (const o of L) {
       const u = o.t / o.life, a = 1 - u; c.save();
@@ -53,7 +56,7 @@
         case 'puff': c.globalAlpha = a * .5; c.fillStyle = o.col; c.beginPath(); c.arc(o.x, o.y, o.s * (1 + u * 1.3), 0, TAU); c.fill(); break;
         case 'fire': bloom(c, o.x, o.y, o.s * (1.7 - u), o.col, a); break;
         case 'flash': bloom(c, o.x, o.y, o.s * (1 + u), o.col, a); break;
-        case 'txt': { const s = o.s * (o.t < 6 ? 1.7 - o.t * .115 : 1); c.globalAlpha = Math.min(1, a * 2.6); c.font = `${s}px Bangers,Impact,sans-serif`; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = s * .24; c.strokeStyle = INK; c.strokeText(o.txt, o.x, o.y); c.fillStyle = o.col; c.fillText(o.txt, o.x, o.y); break; }
+        case 'txt': label(c, o, o.x, o.y, a); break;
         case 'bolt': c.globalCompositeOperation = 'lighter'; c.globalAlpha = o.t % 4 < 3 ? a : a * .3; line(c, o.p, o.col, 15); line(c, o.p, '#fff', 5); break;
         case 'slash': { c.globalCompositeOperation = 'lighter'; c.translate(o.x, o.y); c.rotate(o.a); c.globalAlpha = a; const s = o.s * (.6 + Math.min(1, u * 3) * .5); for (const [w, f] of [[15 * o.w, o.col], [6 * o.w, '#fff']]) { c.beginPath(); c.moveTo(-s, 0); c.quadraticCurveTo(0, -w * a - 3, s, 0); c.quadraticCurveTo(0, w * a * .4, -s, 0); c.fillStyle = f; c.fill(); } break; }
         case 'shock': { const s = o.s * (1 - a * a); c.globalAlpha = a; c.strokeStyle = o.col; c.lineWidth = 9 * a * o.w + 1; c.beginPath(); c.ellipse(o.x, o.y, s, s * .17, 0, 0, TAU); c.stroke(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = '#fff'; c.lineWidth = 3 * a; c.stroke(); break; }
@@ -67,7 +70,7 @@
   const PROJ = {
     plume: { v: 9.5, dmg: 7, r: 11, spread: 1.7 }, carte: { v: 11, dmg: 8, r: 12, spread: 1.7, spin: .4 }, boulet: { v: 10.5, g: .1, vy: -1.4, dmg: 15, r: 15, boom: 62, big: 1 }, couronne: { v: 10.5, dmg: 12, r: 17, back: 1, pierce: 1, spin: .35 }, feu: { v: 9.2, dmg: 14, r: 20, boom: 58, big: 1 },
     oeuf: { v: 7.4, g: .24, vy: -4.6, dmg: 17, r: 13, boom: 66, spin: .22, big: 1 }, poils: { v: 7.6, g: .13, vy: -2.4, dmg: 8, r: 12, spin: .2 }, ouaf: { v: 9.4, dmg: 11, r: 27, big: 1 }, banane: { v: 9.6, dmg: 9, r: 15, back: 1, spin: .42 }, eau: { v: 13, dmg: 13, r: 21, big: 1 },
-    couteau: { v: 12, dmg: 11, r: 13, spin: .36 }, orbe: { v: 7.2, dmg: 13, r: 18, home: .05, big: 1 }, onde: { v: 9.4, dmg: 11, r: 22, ground: 1, lvl: 'l', lift: 6, pierce: 1, life: 42 }, molosse: { v: 12.5, dmg: 9, r: 28, ground: 1, pierce: 1, big: 1 }, epee: { v: 13, dmg: 60, r: 18, pierce: 1, spin: .32, big: 1 }, balle: { v: 23, dmg: 62, r: 9, big: 1 }
+    couteau: { v: 12, dmg: 11, r: 13, spin: .36 }, orbe: { v: 7.2, dmg: 13, r: 18, home: .05, big: 1 }, onde: { v: 9.4, dmg: 11, r: 22, ground: 1, lvl: 'l', lift: 6, pierce: 1, life: 42 }, carotte: { v: 10.5, dmg: 9, r: 12, spread: 1.9 }, dentier: { v: 9, dmg: 10, r: 17, back: 1, pierce: 1 }, vague: { v: 9, dmg: 9, r: 26, ground: 1, pierce: 1, lift: 5, big: 1, life: 90 }, molosse: { v: 12.5, dmg: 9, r: 28, ground: 1, pierce: 1, big: 1 }, epee: { v: 13, dmg: 60, r: 18, pierce: 1, spin: .32, big: 1 }, balle: { v: 23, dmg: 62, r: 9, big: 1 }
   };
   function drawProj(c, p, time) {
     const d = p.vx < 0 ? -1 : 1, P = PROJ[p.k]; c.save(); c.translate(p.x, p.y); c.scale(d, 1);
@@ -87,10 +90,13 @@
       case 'eau': trail('#5ac8ff', 17, 7); bloom(c, 0, 0, 36, '#5ac8ff', .8); ell(c, 0, 0, 20, 14); c.fillStyle = lin(c, 0, -14, 0, 14, '#e9fbff', '#3f9fe0'); c.fill(); ell(c, 6, -4, 6, 3); c.fillStyle = '#fff'; c.fill(); break;
       case 'couteau': poly(c, [-5, -5, 19, -4, 22, 5, -5, 4]); pen(c, lin(c, 0, -5, 0, 5, '#fff', '#98a6bd'), 2); c.beginPath(); c.roundRect(-20, -3.4, 15, 7, 2); pen(c, '#5b3218', 1.9); break;
       case 'onde': c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 4; i++) { const h = (42 - i * 8) * Math.min(1, p.t / 4) * Math.min(1, (P.life - p.t) / 10); c.globalAlpha = .75 - i * .15; c.fillStyle = i ? '#ffb45a' : '#fff'; poly(c, [-i * 13 - 9, 0, -i * 13 + 3, -h, -i * 13 + 12, 0]); c.fill(); } break;
+      case 'carotte': c.rotate(Math.atan2(p.vy, Math.abs(p.vx))); trail('#ff9a3a', 5, 4); poly(c, [20, 0, -10, -7, -13, 0, -10, 7]); pen(c, lin(c, 0, -7, 0, 7, '#ffb45a', '#e0601a'), 2.1); for (const x of [-4, 3, 9]) line(c, [x, -4, x + 2, 1], 'rgba(120,40,0,.5)', 1.4); for (const a of [-.5, 0, .5]) feather(c, -11, 0, Math.PI + a, 15, 4, '#4fc35a', '#1f7a34', 1.4); break;
+      case 'dentier': { const o = Math.abs(Math.sin(p.t * .5)) * 9; bloom(c, 0, 0, 30, '#fff', .35); for (const d of [-1, 1]) { c.save(); c.translate(0, d * (o * .5 + 1)); c.scale(1, d); smooth(c, [-15, 0, -15, 11, 0, 14, 17, 9, 17, 0]); pen(c, '#ff8f9c', 2.1); for (let i = 0; i < 5; i++) { poly(c, [-14 + i * 6.2, 1, -11 + i * 6.2, -6, -8 + i * 6.2, 1]); pen(c, '#fffdf0', 1.4); } c.restore(); } break; }
+      case 'vague': { const h = 92 * Math.min(1, p.t / 8) * Math.min(1, (P.life - p.t) / 12); c.globalAlpha = .9; for (const [k, a, b] of [[1, '#1c6f8f', '#0c3f58'], [.76, '#3fb8c8', '#1c7f98']]) { c.beginPath(); c.moveTo(-78 * k, 2); c.quadraticCurveTo(-26 * k, -h * .5 * k, 0, -h * k); c.quadraticCurveTo(38 * k, -h * 1.12 * k, 44 * k, -h * .52 * k); c.quadraticCurveTo(22 * k, -h * .74 * k, 16 * k, -h * .34 * k); c.quadraticCurveTo(16 * k, 0, 46 * k, 2); c.closePath(); pen(c, lin(c, 0, -h, 0, 0, a, b), k === 1 ? 2.4 : 0); } c.fillStyle = '#f2fffd'; for (let i = 0; i < 9; i++) { ell(c, -6 + i * 6, -h * (1.02 + Math.sin(i * 1.4 + p.t * .5) * .07) + (i > 5 ? (i - 5) * h * .13 : 0), 6.5, 5.5); c.fill(); } break; }
       case 'molosse': { const st = { time, sway: .5, mood: 4, blink: 0, face: 1 }; c.globalAlpha = .82; bloom(c, 0, -34, 74, '#ffb03a', .55); c.scale(.72, .72); window.CFBeast.draw(c, 'chien', window.CFRig.P({ c: .5, t: 1.35, n: .3, nx: 1.5, h: -.1, m: Math.sin(p.t * .5) * .5 + .5, ax: .5 + Math.sin(p.t * .5) * .6, ay: .8, bx: .5 - Math.sin(p.t * .5) * .6, by: .8, fx: Math.sin(p.t * .5) * .8, fy: .12, gx: -Math.sin(p.t * .5) * .8, gy: .12 }), st); break; }
       case 'epee': bloom(c, 0, 0, 33, '#bcd8ff', .6); poly(c, [-8, -4, 22, -3, 31, 0, 22, 3, -8, 4]); pen(c, lin(c, 0, -4, 0, 4, '#fff', '#8fa3c2'), 2); poly(c, [-9, -10, -5, -10, -5, 10, -9, 10]); pen(c, '#ffcf3f', 1.7); c.beginPath(); c.roundRect(-21, -2.8, 12, 5.6, 2); pen(c, '#8a2436', 1.7); break;
       case 'balle': trail('#ffe08a', 4, 8); ell(c, 0, 0, 7, 3.4); pen(c, '#ffcf3f', 1.5); break;
     } c.restore();
   }
-  window.CFFX = { add, burst, blood, impact, guard, dust, boom, text, bolt, slash, shock, ember, rocks, step, draw, bloom, halo, PROJ, drawProj, clear() { L = []; }, count: () => L.length };
+  window.CFFX = { add, burst, blood, impact, guard, dust, boom, text, bolt, slash, shock, ember, rocks, step, draw, bloom, halo, PROJ, drawProj, drawText, list: () => L, clear() { L = []; }, count: () => L.length };
 })();

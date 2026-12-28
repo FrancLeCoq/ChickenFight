@@ -35,15 +35,9 @@
       </div>
 
       <div class="card menu-card">
-        <button class="menu-btn free" type="button" id="freeTrainingBtn">
-          <span class="menu-ico">🥊</span>
-          <span class="menu-text"><b data-l>ENTRAÎNEMENT LIBRE</b><small data-l>Répète tes gestes, sans pression</small></span>
-          <span class="access-lock open-lock"></span>
-        </button>
-
         <button class="menu-btn fight" type="button" id="realtimeBtn">
           <span class="menu-ico">🏆</span>
-          <span class="menu-text"><b data-l>COMBAT</b><small data-l>7 rivaux, 7 arènes — et ton coq évolue</small></span>
+          <span class="menu-text"><b data-l>COMBAT</b><small data-l>10 rivaux, 10 arènes — et ton coq évolue</small></span>
           <span class="access-lock open-lock"></span>
         </button>
 
@@ -93,7 +87,7 @@
       <div class="stat-grid">
         <div class="metric-card"><span data-i18n="wins">VICTOIRES</span><b id="statWins">0</b></div>
         <div class="metric-card"><span data-i18n="losses">DÉFAITES</span><b id="statLosses">0</b></div>
-        <div class="metric-card"><span data-i18n="beaten">RIVAUX VAINCUS</span><b id="statLadder">0/7</b></div>
+        <div class="metric-card"><span data-i18n="beaten">RIVAUX VAINCUS</span><b id="statLadder">0/10</b></div>
         <div class="metric-card"><span data-i18n="feathers">PLUMES</span><b id="statFeathers">0</b></div>
       </div>
       <div class="card achievements-card">
@@ -132,7 +126,7 @@
         <button class="rt-back" id="rtBookBtn" type="button" aria-label="Carnet de coups">📖</button></div>
         <span class="mode-badge" id="rtLadderBadge">COMBAT</span>
       </div>
-      <div class="rt-stage"><canvas id="rtCanvas" width="640" height="360"></canvas></div>
+      <div class="rt-stage"><canvas id="rtCanvas" width="640" height="360"></canvas><div class="street-load hidden" id="streetLoad"><span>🐓</span><b data-l>La rue s’éveille…</b></div></div>
       <div class="tuto hidden" id="tuto" role="status">
         <canvas id="tutoFace" width="180" height="180"></canvas>
         <div class="tuto-bubble"><p id="tutoText"></p>
@@ -188,11 +182,13 @@
   <script src="js/art/bird.js" defer></script>
   <script src="js/art/anim.js" defer></script>
   <script src="js/art/stages.js" defer></script>
+  <script src="js/art/stages2.js" defer></script>
   <script src="js/art/city.js" defer></script>
   <script src="js/fighters.js" defer></script>
   <script src="js/fx.js" defer></script>
   <script src="js/sound.js" defer></script>
   <script src="js/street.js" defer></script>
+  <script src="js/street3d.js" defer></script>
   <script src="js/engine.js" defer></script>
   <script src="js/tuto.js" defer></script>
   <script src="js/app.js" defer></script>

@@ -12,12 +12,12 @@
 
   const I18N = {
     fr: {
-      tagline: 'Sept rivaux. Une couronne. Un seul coq.',
+      tagline: 'Dix rivaux. Une couronne. Un seul coq.',
       profile: 'MON COQ', profileSub: 'Évolutions, trophées et statistiques',
       level: 'NIVEAU', wins: 'VICTOIRES', losses: 'DÉFAITES', feathers: 'PLUMES', beaten: 'RIVAUX VAINCUS',
       achievements: 'TROPHÉES', howToPlay: 'COMMENT JOUER ?', evolutions: 'MÉTAMORPHOSES',
       walletConnected: '✅ Connecté', walletNoFranc: '⚠️ Connecté — aucun $FRANC', walletNotConnected: 'Non connecté',
-      status: '<b>Entraînement</b>, <b>1er rival</b> et <b>La Street</b> : gratuits pour tous<br><b>Holders $FRANC</b> : toute l’échelle, les métamorphoses + 4 vies dans La Street',
+      status: '<b>1er rival</b> et <b>La Street</b> : gratuits pour tous<br><b>Holders $FRANC</b> : toute l’échelle, les métamorphoses + 4 vies dans La Street',
       victory: 'VICTOIRE !', menu: 'MENU', share: 'PARTAGER', newAchievement: 'Nouveau trophée',
       holderOnlyTitle: 'RÉSERVÉ AUX HOLDERS', holderOnlyText: 'Le Coq Noir est ouvert à tous. La suite de l’échelle est réservée aux détenteurs de <b>$FRANC</b>.<br>Connecte ton wallet pour la débloquer.',
       connectWallet: '👛 CONNECTER LE WALLET', close: 'FERMER',
@@ -25,22 +25,22 @@
       titles: ['Coq débutant','Combattant du poulailler','Coq aguerri','Champion de la basse-cour','Coq légendaire'],
       rules: [
         ['🕹️','Se déplacer','◀ ▶ pour avancer ou reculer, ▲ pour sauter, ▼ pour s’accroupir. Reculer = se mettre en garde.'],
-        ['🔥','Enchaîner','Trois touches à la suite, sans se presser : BEC BEC PATTE lance l’Ouragan. Tout est dans le carnet de coups 📖.'],
+        ['🔥','Enchaîner','Trois touches à la suite, sans se presser : trois fois BEC, trois fois AILE ou trois fois PATTE, et ça part. Tout est dans le carnet de coups 📖.'],
         ['👊','Coup double','Deux touches ensemble, pour un tiers de jauge : BEC + AILE ou BEC + PATTE.'],
         ['🥊','Bec','Rapide et sûr. ▲ + bec : uppercut. De loin, ▶ + bec : charge.'],
         ['🪽','Aile','Le coup le plus fort, mais plus lent. ▲ + aile : saut périlleux. ▼ + aile : projectile de ta forme actuelle.'],
         ['🦵','Patte','Touche plus loin. ▼ + patte : pirouette qui fait tomber. En l’air : coup plongeant.'],
         ['🥚','Coup fatal','Quand la jauge est pleine, le bouton ŒUF clignote. Dans La Street, il utilise l’arme ramassée (appui long pour les pouvoirs).'],
-        ['👑','Évoluer','Bats le chat pour devenir Valet, le singe pour Capitaine, le coq royal pour Roi. En DUR, bats les sept rivaux : le Phénix s’éveille.']
+        ['👑','Évoluer','Ton coq se métamorphose en battant les niveaux 4, 5, 7 et 8. Dans La Street, il prend toujours sa meilleure forme.']
       ]
     },
     en: {
-      tagline: 'Seven rivals. One crown. One rooster.',
+      tagline: 'Ten rivals. One crown. One rooster.',
       profile: 'MY ROOSTER', profileSub: 'Evolutions, trophies and statistics',
       level: 'LEVEL', wins: 'WINS', losses: 'LOSSES', feathers: 'FEATHERS', beaten: 'RIVALS BEATEN',
       achievements: 'TROPHIES', howToPlay: 'HOW TO PLAY?', evolutions: 'EVOLUTIONS',
       walletConnected: '✅ Connected', walletNoFranc: '⚠️ Connected — no $FRANC', walletNotConnected: 'Not connected',
-      status: '<b>Training</b>, <b>1st rival</b> and <b>The Street</b>: free for everyone<br><b>$FRANC holders</b>: the whole ladder, evolutions + 4 lives in The Street',
+      status: '<b>1st rival</b> and <b>The Street</b>: free for everyone<br><b>$FRANC holders</b>: the whole ladder, evolutions + 4 lives in The Street',
       victory: 'VICTORY!', menu: 'MENU', share: 'SHARE', newAchievement: 'New trophy',
       holderOnlyTitle: 'HOLDERS ONLY', holderOnlyText: 'The Black Rooster is open to everyone. The rest of the ladder is reserved for <b>$FRANC</b> holders.<br>Connect your wallet to unlock it.',
       connectWallet: '👛 CONNECT WALLET', close: 'CLOSE',
@@ -48,13 +48,13 @@
       titles: ['Beginner Rooster','Coop Fighter','Seasoned Rooster','Barnyard Champion','Legendary Rooster'],
       rules: [
         ['🕹️','Move','◀ ▶ to step forward or back, ▲ to jump, ▼ to crouch. Moving back = guarding.'],
-        ['🔥','Combos','Three buttons in a row, no rush: PECK PECK KICK unleashes the Hurricane. They are all in the move book 📖.'],
+        ['🔥','Combos','Three buttons in a row, no rush: three PECKS, three WINGS or three KICKS and off it goes. They are all in the move book 📖.'],
         ['👊','Double hit','Two buttons together, for a third of the meter: PECK + WING or PECK + KICK.'],
         ['🥊','Peck','Fast and safe. ▲ + peck: uppercut. From afar, ▶ + peck: charge.'],
         ['🪽','Wing','The strongest hit, but slower. ▲ + wing: somersault. ▼ + wing: projectile of your current form.'],
         ['🦵','Kick','Longer reach. ▼ + kick: spinning sweep that knocks down. In the air: dive kick.'],
         ['🥚','Finisher','When the meter is full the EGG button blinks. In The Street it fires the weapon you picked up (hold it for powers).'],
-        ['👑','Evolve','Beat the cat to become a Jack, the monkey for Captain, the royal rooster for King. Beat all seven on HARD and the Phoenix awakens.']
+        ['👑','Evolve','Your rooster transforms when you beat levels 4, 5, 7 and 8. In The Street he always takes his best form.']
       ]
     }
   };
@@ -73,7 +73,7 @@
 
   const defaultProfile = () => ({
     xp:0, level:1, wins:0, losses:0, draws:0, feathers:0, streak:0, bestStreak:0,
-    ladder:0, hard:{}, form:null, achievements:{}, fights:0
+    ladder:0, evoMin:0, hard:{}, form:null, achievements:{}, fights:0
   });
 
   let lang = localStorage.getItem(STORAGE.lang) || 'fr';
@@ -84,6 +84,8 @@
   let profile = Object.assign(defaultProfile(), safeJson(localStorage.getItem(STORAGE.profile), {}));
   profile.achievements = profile.achievements || {};
   profile.hard = profile.hard || {};
+  // L'échelle est passée de sept à dix rivaux : on replace chacun à la bonne marche
+  if(!profile.v){ const n = Math.min(7, profile.ladder || 0), s = n + (n > 6 ? Object.keys(profile.hard).length : 0); profile.evoMin = [2,4,7,14].filter(k => s >= k).length; profile.ladder = [0,1,2,4,5,7,9,10][n]; profile.v = 5; }
   let soundEnabled = safeJson(localStorage.getItem(STORAGE.sound), true);
 
   let currentScreen = 'menu', screenStack = [], toastTimer = null;
@@ -259,11 +261,10 @@
   };
 
   // ── Évolution du coq ──────────────────────────────────────────
-  /** Marches gravies : l'échelle, puis les sept victoires en DUR. */
-  const steps = () => profile.ladder + (profile.ladder >= LADDER.length ? Object.keys(profile.hard).length : 0);
-  const evoIndex = () => evoFor(steps());
+  /** Meilleure forme gagnée ; celles d'avant l'échelle à dix restent acquises. */
+  const evoIndex = () => Math.max(evoFor(profile.ladder), profile.evoMin || 0);
   const currentForm = () => { const i = EVOS.findIndex(e => e.id === profile.form); return i >= 0 && i <= evoIndex() ? profile.form : EVOS[evoIndex()].id; };
-  const EVO_REQ = [['',''],['Bats le chat','Beat the cat'],['Bats le singe','Beat the monkey'],['Détrône le Coq Royal','Dethrone the Royal Rooster'],['Bats les 7 rivaux en DUR','Beat all 7 rivals on HARD']];
+  const EVO_REQ = EVOS.map(e => e.need ? [`Bats le niveau ${e.need}`,`Beat level ${e.need}`] : ['','']);
 
   function renderEvos(root){
     if(!root) return; const n = evoIndex(), form = currentForm();
@@ -341,11 +342,12 @@
   // Mesuré par simulation : facile se gagne, moyen se dispute, dur se mérite.
   const DIFFS = {
     easy:   { label:'FACILE', ai:.12, pow:.62, hp:.9,  xp:.7 },
-    medium: { label:'MOYEN',  ai:.5,  pow:.95, hp:1,   xp:1 },
-    hard:   { label:'DUR',    ai:.95, pow:1.2, hp:1.05, xp:1.8 }
+    medium: { label:'MOYEN',  ai:.73, pow:1.22, hp:1.08,  xp:1 },
+    hard:   { label:'DUR',    ai:1, pow:1.5, hp:1.17, xp:1.8 }
   };
   const QUOTES = {
-    noir:['Cette basse-cour est trop petite pour deux.','Retourne pondre, Francis.','Ma place… est à toi…'], chat:['J’ai toujours aimé le poulet.','Miaou. Ronron. K.O.','Il me reste… huit vies !'],
+    noir:['Cette basse-cour est trop petite pour deux.','Retourne pondre, Francis.','Ma place… est à toi…'], lapin:['Je pique comme une abeille, je bondis comme… moi.','Dring ! Fin du match.','Je suis… dans les choux.'], croco:['Bienvenue dans mon marais, amuse-bouche.','Clac. Bon appétit.','Des larmes… de vrai croco.'], taureau:['Du rouge sur la crête ? Mauvaise idée.','Olé.','J’ai vu… trente-six coqs.'],
+    chat:['J’ai toujours aimé le poulet.','Miaou. Ronron. K.O.','Il me reste… huit vies !'],
     chien:['Grrr… personne n’entre dans ma casse.','Va chercher ! …ta dignité.','Kaï kaï kaï !'], singe:['Ouh ouh ! Le temple n’aime pas les plumes !','Tu glisses comme une peau de banane.','Même mes bananes… sont vexées.'],
     elephant:['Je n’oublie jamais un visage. Surtout écrasé.','J’ai marché sur quelque chose ?','Battu… par un poids plume ?!'], chef:['Ce soir, coq au vin !','Service ! Un coq bien cuit !','Je me mets… aux légumes.'], majeste:['À genoux, volaille !','La couronne reste sur ma tête.','Le roi est mort… vive le Roi !']
   };
@@ -355,19 +357,19 @@
 
   function openSelect(mode){
     rtMode = mode; bindRtControls();
-    $('#selectTitle').textContent = tl(mode === 'training' ? 'ENTRAÎNEMENT LIBRE' : 'L’ÉCHELLE DES RIVAUX');
-    $('#selectIntro').textContent = tl(mode === 'training' ? 'Pas de chrono, vie qui se régénère : répète tes gestes.' : 'Sept rivaux à vaincre, dans l’ordre. Ton coq évolue en chemin.');
+    $('#selectTitle').textContent = tl('L’ÉCHELLE DES RIVAUX');
+    $('#selectIntro').textContent = tl('Dix rivaux à vaincre, dans l’ordre. Un niveau gagné se rejoue autant que tu veux.');
     renderDiff(); renderEvos($('#selectEvos')); renderRoster(); showScreen('select');
   }
   function renderDiff(){ $$('#diffRow .diff-btn').forEach(b => b.classList.toggle('active', b.dataset.diff === rtDiff)); }
 
   const thumbs = {};
   function renderRoster(){
-    const root = $('#fightRoster'), list = rtMode === 'training' ? LADDER.filter((id,i) => i === 0 || profile.ladder >= i && isHolder) : LADDER;
-    root.innerHTML = list.map(id => { const i = LADDER.indexOf(id), f = F[id], ok = isOpen(i), won = profile.ladder > i;
-      return `<button class="rival ${ok?'':'locked'} ${ok&&!won&&rtMode!=='training'?'next':''} ${id==='majeste'?'boss':''}" type="button" data-rival="${id}">
-        <canvas width="${id==='majeste'?760:380}" height="250"></canvas><span class="rank">${i+1}</span>
-        <span class="medal">${rtMode==='training'?'':profile.hard[id]?'💀':won?'✅':ok?'':lockSvg(false)}</span>
+    const root = $('#fightRoster');
+    root.innerHTML = LADDER.map(id => { const i = LADDER.indexOf(id), f = F[id], ok = isOpen(i), won = profile.ladder > i;
+      return `<button class="rival ${ok?'':'locked'} ${ok&&!won?'next':''} ${i>=LADDER.length-2?'wide':''} ${id==='majeste'?'boss':''}" type="button" data-rival="${id}">
+        <canvas width="${i>=LADDER.length-2?760:380}" height="250"></canvas><span class="rank">${i+1}</span>
+        <span class="medal">${profile.hard[id]?'💀':won?'✅':ok?'':lockSvg(false)}</span>
         <span class="rival-text"><b>${tl(f.name)}</b><small>${ok ? tl(f.title) : !isHolder ? tl('Réservé aux holders $FRANC') : tl('Bats d’abord le rival précédent')}</small></span></button>`; }).join('');
     $$('[data-rival]',root).forEach(b => { const id = b.dataset.rival, i = LADDER.indexOf(id), cv = $('canvas',b);
       b.addEventListener('click', () => { if(!isOpen(i)){ if(!isHolder) showHolderModal(); else toast(tl('Bats d’abord le rival précédent')); return; } rtOpponent = id; askRotate(); });
@@ -386,9 +388,9 @@
     const d = DIFFS[rtDiff], id = rtOpponent;
     $('#rtLadderBadge').textContent = `${tl(d.label)} — ${tl(F[id].name).toUpperCase()}`;
     window.CFSound.set(soundEnabled); window.CFSound.unlock(); rtActive = true; showScreen('realtime');
-    ChickenArena.start({ canvas:$('#rtCanvas'), mode: rtMode === 'training' ? 'training' : 'duel', playerId:currentForm(), enemyId:id, vs: rtMode !== 'training',
+    ChickenArena.start({ canvas:$('#rtCanvas'), mode:'duel', playerId:currentForm(), enemyId:id,
       enemy:{ ai:d.ai, pow:d.pow, hp:Math.round(F[id].hp*d.hp) }, time:90, best:2, assist: rtDiff === 'easy', onEnd:rtOnEnd });
-    if(rtMode !== 'training') setTimeout(() => rtActive && toast(`💬 ${tl(QUOTES[id][0])}`), 2500);
+    setTimeout(() => rtActive && toast(`💬 ${tl(QUOTES[id][0])}`), 2500);
   }
 
   // ── Tutoriel et carnet de coups ───────────────────────────────
@@ -441,7 +443,6 @@
   function rtBack(){
     if(!rtActive){ goMenu(); return; } window.ChickenArena.pause(true);
     if(window.CFTuto.active()){ window.CFTuto.stop(); window.ChickenArena.stop(); rtActive = false; goMenu(); return; }
-    if(rtMode === 'training'){ window.ChickenArena.stop(); rtActive = false; ACTIONS.select(); return; }
     showModal(`<div class="modal-ico">🏳️</div><h2>${tl('ABANDON DU COMBAT ?').replace(' ?','&nbsp;?')}</h2><p>${tl('Quitter maintenant compte comme une défaite.')}</p>
       <div class="modal-actions"><button class="modal-btn orange" data-modal-action="forfeit">${tl('OUI, J’ABANDONNE')}</button>
       <button class="modal-btn purple" data-modal-action="close">${tl('CONTINUER LE COMBAT')}</button></div>`);
@@ -458,12 +459,18 @@
   const streetPow = id => 2.3 * (.7 + F[id].pow * .3) / F[id].pow;
 
   // ── La Street ─────────────────────────────────────────────────
-  function openStreet(){ bindRtControls(); rtMode = 'street'; askRotate(); }
-  function startStreet(){
-    const lives = window.CFStreet.livesFor(isHolder); rtMode = 'street'; rtActive = true;
+  function streetLoad(on){ $('#streetLoad').classList.toggle('hidden', !on); }
+  function openStreet(){ window.CFStreet3D.load(); bindRtControls(); rtMode = 'street'; askRotate(); }
+  async function startStreet(){
+    rtActive = true; showScreen('realtime'); $('#rtLadderBadge').textContent = tl('LA STREET'); streetLoad(true);
+    // La 3D arrive en une seconde environ ; au-delà de huit, on part avec le décor 2D
+    await Promise.race([window.CFStreet3D.load(), new Promise(r => setTimeout(r, 8000))]); streetLoad(false);
+    if(!rtActive || rtMode !== 'street') return;
+    const lives = window.CFStreet.livesFor(isHolder), best = EVOS[evoIndex()].id;   // toujours la meilleure forme débloquée
+    rtMode = 'street'; rtActive = true;
     $('#rtLadderBadge').textContent = `${tl('LA STREET')} — ${lives} ${lives > 1 ? L('VIES','LIVES') : L('VIE','LIFE')}`;
     window.CFSound.set(soundEnabled); window.CFSound.unlock(); showScreen('realtime');
-    ChickenArena.start({ canvas:$('#rtCanvas'), mode:'street', lives, playerId:currentForm(), player:{ hp:260, pow:streetPow(currentForm()), def:1.35 }, onEnd:streetOnEnd });
+    ChickenArena.start({ canvas:$('#rtCanvas'), mode:'street', lives, playerId:best, player:{ hp:260, pow:streetPow(best), def:1.35 }, onEnd:streetOnEnd });
     setTimeout(() => rtActive && toast(tl('🌃 Avance pour réveiller la faune. Ramasse ce qui tombe.')), 1700);
   }
   function renderStreetBest(){
@@ -577,7 +584,6 @@
 
   function bindEvents(){
     $('#profileBtn').addEventListener('click', () => { renderProfile(); showScreen('profile'); });
-    $('#freeTrainingBtn').addEventListener('click', () => openSelect('training'));
     $('#realtimeBtn').addEventListener('click', () => openSelect('fight'));
     $('#streetBtn').addEventListener('click', openStreet);
     $('#bookBtn').addEventListener('click', openBook); $('#rtBookBtn').addEventListener('click', openBook);
